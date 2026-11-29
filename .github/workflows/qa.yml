@@ -246,6 +246,7 @@ jobs:
           emulator-boot-timeout: 900
           working-directory: android
           script: |
+            adb logcat -G 16M || true
             ./gradlew --no-daemon connectedDebugAndroidTest -Pibmc.qa=1 || true
             mkdir -p ../qa-android
             adb pull /sdcard/Android/data/com.ibrata2.ibmc/files/qa-report.md ../qa-android/ || true
