@@ -509,7 +509,8 @@ public static class InstrumentSwap
         var left = new float[length];
         var right = new float[length];
         var at = 0;
-        foreach (var e in events.Append((length, false, -1, 0)))
+        events.Add((length, false, -1, 0));
+        foreach (var e in events)
         {
             var until = Math.Clamp(e.Sample, at, length);
             if (until > at)
