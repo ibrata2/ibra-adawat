@@ -30,6 +30,15 @@ ff("-f", "lavfi", "-i", "smptebars=s=1280x720:r=30:d=4", "-f", "lavfi", "-i", "s
 ff("-f", "lavfi", "-i", "testsrc2=s=1080x1920:r=30:d=5", "-f", "lavfi", "-i", "sine=f=330:d=5", "-c:v", "libx264", "-pix_fmt", "yuv420p",
    "-c:a", "aac", "-shortest", p("vertical.mov"))
 
+# A small "band" for Change Instruments: a melody with harmonics (like a keyboard), a bass line, kick-and-hat beats and the voice.
+ff("-f", "lavfi", "-i", "aevalsrc='0.25*sin(2*PI*t*(261.63*(lt(mod(t,4),1))+329.63*(gte(mod(t,4),1)*lt(mod(t,4),2))+392*(gte(mod(t,4),2)*lt(mod(t,4),3))+523.25*gte(mod(t,4),3)))*exp(-2*mod(t,1))"
+   "+0.12*sin(4*PI*t*(261.63*(lt(mod(t,4),1))+329.63*(gte(mod(t,4),1)*lt(mod(t,4),2))+392*(gte(mod(t,4),2)*lt(mod(t,4),3))+523.25*gte(mod(t,4),3)))*exp(-3*mod(t,1))"
+   "+0.3*sin(2*PI*t*(65.41*lt(mod(t,2),1)+98*gte(mod(t,2),1)))"
+   "+0.5*sin(2*PI*55*t)*exp(-25*mod(t,0.5))':s=44100:d=12", "-ac", "2", p("band-music.wav"))
+ff("-i", p("band-music.wav"), "-i", p("voice.wav"), "-filter_complex", "[1]adelay=1500|1500,apad,aformat=channel_layouts=stereo:sample_rates=44100[v];[0][v]amix=2:duration=first:normalize=0",
+   p("band.wav"))
+os.remove(p("band-music.wav"))
+
 # Pictures: a photo, a PNG with a person-like shape on a plain background, a WebP.
 ff("-f", "lavfi", "-i", "testsrc2=s=1600x1067", "-frames:v", "1", "-q:v", "3", p("photo.jpg"))
 ff("-f", "lavfi", "-i", "color=c=0xdddddd:s=800x800", "-vf", "drawbox=x=300:y=150:w=200:h=200:color=0x8a5a3c:t=fill,drawbox=x=250:y=350:w=300:h=450:color=0x2244aa:t=fill",

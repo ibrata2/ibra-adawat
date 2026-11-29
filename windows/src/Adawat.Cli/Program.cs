@@ -31,6 +31,7 @@ public static class Program
                 "list" => List(list.Skip(1).Select(Path.GetFullPath).ToList()),
                 "run" when list.Count >= 3 => Run(list[1], list.Skip(2).Select(Path.GetFullPath).ToList()).GetAwaiter().GetResult(),
                 "doctor" => Doctor().GetAwaiter().GetResult(),
+                "instruments" when list.Count >= 2 => Instruments(Path.GetFullPath(list[1]), list.Skip(2).ToList()).GetAwaiter().GetResult(),
                 _ => Usage(),
             };
         }
@@ -72,6 +73,26 @@ public static class Program
         });
         var outputs = await operation.Run(files, context);
         if (context.Message != null) Console.Error.WriteLine(L10n.T(context.Message));
+        foreach (var output in outputs) Console.WriteLine(output);
+        return 0;
+    }
+
+    /// <summary>adawat-cli instruments &lt;file&gt; vocals=65 other=-2 … — analyses the song, prints the parts and their levels, and
+    /// makes the new song: a number is a General MIDI instrument, -1 keeps a part, -2 removes it.</summary>
+    private static async Task<int> Instruments(string file, List<string> changes)
+    {
+        using var analysis = await Adawat.Core.Ibra.InstrumentSwap.Analyze(file, Console.Error.WriteLine, _ => { }, default);
+        foreach (var (id, level) in analysis.Levels) Console.WriteLine($"part {id}: {level:0.0} dB");
+        var choices = new Dictionary<string, int>();
+        foreach (var change in changes)
+        {
+            var pair = change.Split('=');
+            if (pair.Length == 2 && int.TryParse(pair[1], out var value)) choices[pair[0]] = value;
+        }
+        if (choices.Count == 0) return 0;
+        var context = new OperationContext(Console.Error.WriteLine);
+        var outputs = await Adawat.Core.Ibra.InstrumentSwap.Render(analysis, choices, true, context);
+        if (context.Message != null) Console.Error.WriteLine(context.Message);
         foreach (var output in outputs) Console.WriteLine(output);
         return 0;
     }

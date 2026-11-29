@@ -676,5 +676,16 @@
  "This file has no sound to separate": "هذا الملف ما بيه صوت حتى ينفصل",
  "Waiting for Start": "بانتظار «ابدأ»",
  "No graphics card for the AI enlarger here, so the picture was enlarged the normal way": "ما لكيت كارت شاشة يشغّل التكبير بالذكاء الاصطناعي، فكبّرت الصورة بالطريقة العادية",
- "No speech was found in these files": "ما لكيت كلام بهاي الملفات"
+ "No speech was found in these files": "ما لكيت كلام بهاي الملفات",
+ "Change Instruments": "تبديل الآلات الموسيقية",
+ "Instruments": "الآلات",
+ "Downloading the instrument separation model (one time only)": "جاري تنزيل نموذج فصل الآلات (مرة وحدة بس)",
+ "Downloading the instrument sounds (one time only)": "جاري تنزيل أصوات الآلات (مرة وحدة بس)",
+ "Reading the song": "جاري قراءة الأغنية",
+ "Separating the instruments": "جاري فصل الآلات",
+ "Saving the new song": "جاري حفظ الأغنية الجديدة",
+ "Saved the song with the parts you chose": "انحفظت الأغنية بالأجزاء اللي اخترتها",
+ "Songs up to 12 minutes long can be analysed": "يتحلل بس الأغاني اللي طولها 12 دقيقة أو أقل",
+ "The note reader is missing. Reinstall IBMC.": "قارئ النوتات ناقص. نزّل IBMC من جديد.",
+ "The note reader gave no result": "قارئ النوتات ما رجع نتيجة"
 }

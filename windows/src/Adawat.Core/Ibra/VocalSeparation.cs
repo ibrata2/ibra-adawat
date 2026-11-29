@@ -81,7 +81,10 @@ public static class VocalSeparation
 
     // MARK: Model
 
-    private static InferenceSession Open(out bool gpu)
+    private static InferenceSession Open(out bool gpu) => OpenModel(ModelPath, out gpu);
+
+    /// <summary>An ONNX session on the graphics card through DirectML when it can (Windows), on the CPU otherwise.</summary>
+    internal static InferenceSession OpenModel(string path, out bool gpu)
     {
 #if WINDOWS
         try
@@ -93,19 +96,21 @@ public static class VocalSeparation
                 ExecutionMode = ExecutionMode.ORT_SEQUENTIAL,
             };
             options.AppendExecutionProvider_DML(0);
-            var session = new InferenceSession(ModelPath, options);
+            var session = new InferenceSession(path, options);
             gpu = true;
             return session;
         }
         catch (Exception e) { Log("DirectML unavailable, using the CPU: " + e.Message); }
 #endif
         gpu = false;
-        return Cpu();
+        return CpuModel(path);
     }
+
+    internal static InferenceSession CpuModel(string path) => new(path, new SessionOptions { GraphOptimizationLevel = GraphOptimizationLevel.ORT_ENABLE_ALL });
 
     private static InferenceSession Cpu() => new(ModelPath, new SessionOptions { GraphOptimizationLevel = GraphOptimizationLevel.ORT_ENABLE_ALL });
 
-    private static void Log(string line)
+    internal static void Log(string line)
     {
         try { File.AppendAllLines(Path.Combine(Settings.Folder, "vocals.log"), [$"{DateTime.Now:yyyy-MM-dd HH:mm} {line}"]); } catch (IOException) { }
     }
@@ -272,7 +277,13 @@ public static class VocalSeparation
 
     // MARK: Saving
 
-    private static async Task<string> Save(string file, MediaInfo info, float[] left, float[] right, Part part, Action<double> progress, OperationContext context)
+    private static Task<string> Save(string file, MediaInfo info, float[] left, float[] right, Part part, Action<double> progress, OperationContext context) =>
+        Save(file, info, left, right, part == Part.Vocals ? "vocals" : "music", part == Part.Music, progress, context);
+
+    /// <summary>Writes 44.1 kHz stereo sound beside <paramref name="file"/>: in the same kind of audio file, or, when
+    /// <paramref name="keepPicture"/> and the source is a video, as that video with only its sound replaced.</summary>
+    internal static async Task<string> Save(string file, MediaInfo info, float[] left, float[] right, string suffix, bool keepPicture,
+                                            Action<double> progress, OperationContext context)
     {
         using var temp = Output.Temp();
         var pcm = temp.File("stem.f32");
@@ -288,11 +299,10 @@ public static class VocalSeparation
         }
         string[] rawInput = ["-f", "f32le", "-ar", Rate.ToString(), "-ac", "2", "-i", pcm];
         var ext = FileKinds.Ext(file);
-        var suffix = part == Part.Vocals ? "vocals" : "music";
         var duration = (double)left.Length / Rate;
 
         // Music from a video stays a video: the picture is copied as it is and only the sound is replaced.
-        if (part == Part.Music && FileKinds.Of(file) == FileKind.Video && info.VideoCodec != null)
+        if (keepPicture && FileKinds.Of(file) == FileKind.Video && info.VideoCodec != null)
         {
             var (container, audio) = ext switch
             {

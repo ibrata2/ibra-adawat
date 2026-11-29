@@ -21,7 +21,7 @@ public static class Catalog
             Path = "", Terminal = "", Extract = "", Folder = "",
             Speech = "\uE720", Stamp = "\uE8EC", Resize = "\uE740", Compare = "\uE8A9", Cutout = "\uE7C5",
             Sticker = "\uE76E", Upscale = "\uE8A3", Slides = "\uE8B2", Chat = "\uE8BD", Subtitle = "\uE7F0", Story = "\uE8C6",
-            Vocals = "\uE720", Karaoke = "\uEC4F";
+            Vocals = "\uE720", Karaoke = "\uEC4F", Instruments = "\uE8D6";
     }
 
     public static IReadOnlyList<AdawatOperation> For(WheelMode mode, IReadOnlyList<string> files)
@@ -214,6 +214,7 @@ public static class Catalog
             ops.Add(Tool("ibra.sticker", "WhatsApp Sticker", "Sticker", Icons.Sticker, SocialOps.Sticker));
             ops.Add(Tool("ibra.vocals", "Separate the Singer's Voice", "Vocals", Icons.Vocals, VocalSeparation.Vocals));
             ops.Add(Tool("ibra.karaoke", "Music Without Vocals", "Karaoke", Icons.Karaoke, VocalSeparation.Music));
+            if (single) ops.Add(Tool("ibra.instruments", "Change Instruments", "Instruments", Icons.Instruments, NeedsWindow, "instruments"));
         }
 
         if (kinds.SetEquals([FileKind.Video, FileKind.Subtitle]) && files.Count == 2)
@@ -230,6 +231,7 @@ public static class Catalog
             ops.Add(Tool("ibra.aicheck.audio", "Check for AI Info", "AI Check", "\uE721", AiInfo.CheckMedia, producesFiles: false));
             ops.Add(Tool("ibra.vocals", "Separate the Singer's Voice", "Vocals", Icons.Vocals, VocalSeparation.Vocals));
             ops.Add(Tool("ibra.karaoke", "Music Without Vocals", "Karaoke", Icons.Karaoke, VocalSeparation.Music));
+            if (single) ops.Add(Tool("ibra.instruments", "Change Instruments", "Instruments", Icons.Instruments, NeedsWindow, "instruments"));
             ops.Add(Tool("audio.normalize", "Normalize Volume", "Normalize", Icons.Volume, MediaOps.Normalize, single ? "normalize" : null));
             if (single)
             {

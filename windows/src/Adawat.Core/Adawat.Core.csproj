@@ -19,6 +19,7 @@
     <PackageReference Include="Markdig" Version="1.4.1" />
     <PackageReference Include="SharpCompress" Version="1.0.0" />
     <PackageReference Include="QRCoder" Version="1.8.1" />
+    <PackageReference Include="MeltySynth" Version="2.4.1" />
     <PackageReference Include="ZXing.Net" Version="0.16.11" />
   </ItemGroup>
   <ItemGroup Condition="$(TargetFramework.Contains('-windows'))">
@@ -38,5 +39,7 @@
     <!-- WithCulture="false": the ".ar" in the name would otherwise move the file into an Arabic satellite assembly. -->
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../shared/strings.ar.json" LogicalName="strings.ar.json" WithCulture="false" />
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../shared/patterns.ar.json" LogicalName="patterns.ar.json" WithCulture="false" />
+    <!-- Basic Pitch (Spotify, Apache 2.0): reads the notes of a part for "Change instruments". 230 KB. -->
+    <EmbeddedResource Include="Ibra/Models/basic-pitch-nmp.onnx" LogicalName="basic-pitch-nmp.onnx" WithCulture="false" />
   </ItemGroup>
 </Project>

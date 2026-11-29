@@ -186,6 +186,10 @@ The Windows build also bundles or downloads on first use:
 - **Real-ESRGAN ncnn Vulkan** (BSD-3-Clause) — AI enlarge, https://github.com/xinntao/Real-ESRGAN
 - **IS-Net / DIS** (Apache 2.0), ONNX export from rembg — background removal, downloads on first use, https://github.com/xuebinqin/DIS
 - **UVR-MDX-NET-Voc_FT** (MIT), from Ultimate Vocal Remover — separating the singer's voice from the music, downloads on first use, https://github.com/Anjok07/ultimatevocalremovergui
+- **HT-Demucs 6s** (MIT, Meta), ONNX export by StemSplit — splitting a song into six parts for "Change Instruments", downloads on first use, https://github.com/facebookresearch/demucs
+- **Basic Pitch** (Apache 2.0, Spotify) — reading notes from a part, https://github.com/spotify/basic-pitch
+- **MeltySynth** (MIT) — playing notes on SoundFont instruments, https://github.com/sinshu/meltysynth
+- **GeneralUser GS** SoundFont by S. Christian Collins (GeneralUser GS License: free to use in any project) — instrument sounds, downloads on first use, https://github.com/mrbumpy409/GeneralUser-GS
 - **ONNX Runtime DirectML** (MIT) — runs the voice model on the graphics card, https://github.com/microsoft/onnxruntime
 - **ONNX Runtime** (MIT) — https://github.com/microsoft/onnxruntime
 - **MyMemory** translation API — online translation of subtitles to languages other than English, https://mymemory.translated.net

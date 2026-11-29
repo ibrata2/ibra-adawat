@@ -53,6 +53,16 @@ jobs:
         timeout-minutes: 90
         run: pwsh qa/windows.ps1 -Cli "$env:IBMC_HOME\ibmc-cli.exe" -Samples qa/samples -Out qa-windows -Timeout 420
 
+      - name: Change instruments check
+        continue-on-error: true
+        timeout-minutes: 30
+        run: |
+          New-Item -ItemType Directory -Force qa-windows/instruments | Out-Null
+          Copy-Item qa/samples/band.wav qa-windows/instruments/band.wav
+          $cli = "$env:IBMC_HOME\ibmc-cli.exe"
+          & $cli instruments qa-windows/instruments/band.wav other=66 piano=24 guitar=66 vocals=73 bass=33 2>&1 | Tee-Object qa-windows/instruments/log.txt
+          Get-ChildItem qa-windows/instruments | Select-Object Name, Length | Format-Table -AutoSize
+
       - name: Speech engine check
         continue-on-error: true
         run: |
@@ -119,6 +129,7 @@ jobs:
           git config user.name "IBMC QA"; git config user.email "qa@users.noreply.github.com"
           $tmp = Join-Path $env:RUNNER_TEMP "res"; New-Item -ItemType Directory -Force $tmp | Out-Null
           Copy-Item -Force qa-windows/*.md, qa-windows/*.txt $tmp -ErrorAction SilentlyContinue
+          if (Test-Path qa-windows/instruments) { Copy-Item -Recurse -Force qa-windows/instruments $tmp }
           if (Test-Path qa-windows/windows) { Copy-Item -Recurse -Force qa-windows/windows $tmp }
           git checkout --orphan qa-windows
           git rm -rf -q . | Out-Null

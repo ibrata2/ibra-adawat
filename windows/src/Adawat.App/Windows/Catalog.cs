@@ -45,5 +45,6 @@ public static class Catalog
         ToolWindows.Register("upscale", IbraWindows.Upscale);
         ToolWindows.Register("stories", IbraWindows.Stories);
         ToolWindows.Register("slideshow", IbraWindows.Slideshow);
+        ToolWindows.Register("instruments", InstrumentsWindow.Make);
     }
 }
