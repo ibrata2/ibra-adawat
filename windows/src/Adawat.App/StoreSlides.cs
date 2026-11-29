@@ -108,7 +108,7 @@ public static class StoreSlides
         var accent = AccentBrush;
         var host = new Border
         {
-            Height = 196, CornerRadius = new CornerRadius(14), ClipToBounds = true, Margin = new Thickness(0, 8, 0, 0),
+            Height = 170, CornerRadius = new CornerRadius(14), ClipToBounds = true, Margin = new Thickness(0, 8, 0, 0),
             Background = Theme.Card, BorderBrush = Theme.Hairline, BorderThickness = new Thickness(1), Visibility = Visibility.Collapsed,
         };
         var stage = new Grid();
@@ -128,11 +128,11 @@ public static class StoreSlides
         var content = new Grid { Margin = new Thickness(18, 14, 18, 30), FlowDirection = Theme.Direction };
         content.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         content.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        var iconBox = new Border { Width = 64, Height = 64, CornerRadius = new CornerRadius(14), ClipToBounds = true, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 14, 0), Background = Theme.ButtonFill };
+        var iconBox = new Border { Width = 58, Height = 58, CornerRadius = new CornerRadius(14), ClipToBounds = true, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 14, 0), Background = Theme.ButtonFill };
         var icon = new Image { Stretch = Stretch.UniformToFill };
         iconBox.Child = icon;
         content.Children.Add(iconBox);
-        var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+        var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center, MaxWidth = 440, HorizontalAlignment = HorizontalAlignment.Left };
         Grid.SetColumn(text, 1);
         var category = new Border { CornerRadius = new CornerRadius(8), Padding = new Thickness(8, 1, 8, 2), Background = accent, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 4) };
         var categoryText = new TextBlock { FontFamily = Theme.Font, FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White };

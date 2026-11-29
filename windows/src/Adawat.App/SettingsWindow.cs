@@ -29,10 +29,15 @@ public static class SettingsWindow
         (ModifierKey, string)[] keys = [(ModifierKey.Shift, "Shift"), (ModifierKey.Ctrl, "Ctrl"), (ModifierKey.Alt, "Alt"), (ModifierKey.None, "None")];
 
         Section("Shortcuts while dragging");
-        stack.Children.Add(UI.Row("Convert wheel", UI.Picker(keys, settings.ConvertKey, k => { settings.ConvertKey = k; Save(); })));
-        stack.Children.Add(UI.Row("Tools wheel", UI.Picker(keys, settings.ToolsKey, k => { settings.ToolsKey = k; Save(); })));
-        stack.Children.Add(UI.Row("Actions wheel", UI.Picker(keys, settings.ActionsKey, k => { settings.ActionsKey = k; Save(); })));
-        stack.Children.Add(UI.Caption("Drag files anywhere, then press the key to open its wheel right away."));
+        // The drag wheel is optional (off by default); its keys only show when it is on.
+        var wheelKeys = new StackPanel { Visibility = settings.UseDragWheel ? Visibility.Visible : Visibility.Collapsed };
+        stack.Children.Add(UI.Check(L10n.IsArabic ? "عجلة السحب: اضغط مفتاح وانت تسحب الملفات (يشتغل بعد إعادة التشغيل)" : "Drag wheel: press a key while dragging files (after a restart)",
+                                    settings.UseDragWheel, v => { settings.UseDragWheel = v; Save(); wheelKeys.Visibility = v ? Visibility.Visible : Visibility.Collapsed; }).Pad(0, 4));
+        wheelKeys.Children.Add(UI.Row("Convert wheel", UI.Picker(keys, settings.ConvertKey, k => { settings.ConvertKey = k; Save(); })));
+        wheelKeys.Children.Add(UI.Row("Tools wheel", UI.Picker(keys, settings.ToolsKey, k => { settings.ToolsKey = k; Save(); })));
+        wheelKeys.Children.Add(UI.Row("Actions wheel", UI.Picker(keys, settings.ActionsKey, k => { settings.ActionsKey = k; Save(); })));
+        wheelKeys.Children.Add(UI.Caption("Drag files anywhere, then press the key to open its wheel right away."));
+        stack.Children.Add(wheelKeys);
         stack.Children.Add(UI.Divider());
 
         Section("Results");

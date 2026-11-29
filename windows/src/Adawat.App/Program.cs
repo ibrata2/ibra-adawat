@@ -16,6 +16,7 @@ public static class Program
             var lang = Array.IndexOf(args, "--lang");
             if (lang >= 0 && lang + 1 < args.Length) L10n.Override(args[lang + 1]);
             var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+            ModernControls.Install(app);
             return Snapshots.Run(app, args.Where((a, i) => a != "--lang" && (i == 0 || args[i - 1] != "--lang")).ToArray());
         }
         var opened = RightClick.FilesIn(args);
@@ -61,6 +62,7 @@ public sealed class AdawatApp : Application
         };
         FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement),
             new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(L10n.IsArabic ? "ar" : "en-US")));
+        ModernControls.Install(this);
     }
 
     protected override void OnStartup(StartupEventArgs e)

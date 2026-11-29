@@ -73,12 +73,19 @@ public static class Transcription
         }
 
         var outputs = new List<string>();
+        // With several files, one without speech (music only, silence) is skipped instead of stopping the rest.
+        var skipped = new List<string>();
         for (var index = 0; index < files.Count; index++)
         {
             var file = files[index];
             var step = context.ProgressFor(index, files.Count);
             var info = await MediaProbe.Info(file);
-            if (!info.HasAudio) throw new AdawatException("This file has no audio track");
+            if (!info.HasAudio)
+            {
+                if (files.Count == 1) throw new AdawatException("This file has no audio track");
+                skipped.Add(Path.GetFileName(file));
+                continue;
+            }
             using var temp = Output.Temp();
 
             context.Report($"Preparing audio {index + 1} of {files.Count}");
@@ -116,7 +123,12 @@ public static class Transcription
                 throw new AdawatException("Speech to text failed: " + IbraTools.LastLine(result));
 
             var cues = ParseSrt(await File.ReadAllTextAsync(srtPath, Encoding.UTF8, context.Cancellation));
-            if (cues.Count == 0) throw new AdawatException("No speech was found in this file");
+            if (cues.Count == 0)
+            {
+                if (files.Count == 1) throw new AdawatException("No speech was found in this file");
+                skipped.Add(Path.GetFileName(file));
+                continue;
+            }
 
             var source = whisperTranslates ? "en" : options.Spoken == "auto" ? detected ?? "auto" : options.Spoken;
             var target = string.IsNullOrEmpty(options.Target) ? source : options.Target;
@@ -147,6 +159,8 @@ public static class Transcription
             }
             step(1);
         }
+        if (outputs.Count == 0) throw new AdawatException("No speech was found in these files");
+        if (skipped.Count > 0) context.Finish($"No speech in {string.Join(", ", skipped)}; the other files are written down");
         return outputs;
     }
 

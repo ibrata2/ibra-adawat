@@ -71,10 +71,12 @@ public sealed class HomeWindow : Window
     private HomeWindow()
     {
         Title = "IBMC — Ibrahim Multimedia Converter";
-        Width = 1180;
-        Height = 760;
-        MinWidth = 900;
-        MinHeight = 560;
+        // Fits small screens (1366×768 laptops, 1024×768): never bigger than the work area.
+        var area = SystemParameters.WorkArea;
+        Width = Math.Min(1180, area.Width - 16);
+        Height = Math.Min(760, area.Height - 16);
+        MinWidth = Math.Min(900, area.Width - 16);
+        MinHeight = Math.Min(560, area.Height - 16);
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         Theme.Apply(this);
         FontFamily = Theme.Font;
@@ -177,10 +179,6 @@ public sealed class HomeWindow : Window
         DockPanel.SetDock(_readyBar, Dock.Top);
         sectionsSide.Children.Add(_readyBar);
         BuildSections();
-        // Newest programs and games from IBRA STORE (Windows only).
-        var promo = StoreSlides.Make();
-        DockPanel.SetDock(promo, Dock.Bottom);
-        sectionsSide.Children.Add(promo);
         sectionsSide.Children.Add(new Border { Child = _sections, Background = Theme.Card, CornerRadius = new CornerRadius(12), BorderBrush = Theme.Hairline, BorderThickness = new Thickness(1), ClipToBounds = true });
         Grid.SetColumn(sectionsSide, 0);
         body.Children.Add(sectionsSide);
@@ -201,6 +199,11 @@ public sealed class HomeWindow : Window
         var headerHost = new Border { Child = header, Background = Theme.ButtonFill, BorderBrush = Theme.Hairline, BorderThickness = new Thickness(0, 0, 0, 1) };
         DockPanel.SetDock(headerHost, Dock.Top);
         tasks.Children.Add(headerHost);
+        // Newest programs and games from IBRA STORE (Windows only), under the tasks so the tools keep their room.
+        var promo = StoreSlides.Make();
+        promo.Margin = new Thickness(8, 0, 8, 8);
+        DockPanel.SetDock(promo, Dock.Bottom);
+        tasks.Children.Add(promo);
         var hint = new StackPanel { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(24) };
         hint.Children.Add(UI.Icon("", 44, Theme.Accent).Pad(0, 6));
         hint.Children.Add(new TextBlock { Text = T("No tasks yet", "ماكو مهام بعد"), FontSize = 17, FontWeight = FontWeights.SemiBold, Foreground = Theme.Ink, HorizontalAlignment = HorizontalAlignment.Center });
