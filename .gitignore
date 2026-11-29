@@ -12,3 +12,4 @@ obj/
 # Linux build output
 linux/build/
 ios/IBMC/Resources/VocalModel.mlpackage/
+qa/samples/

@@ -7,7 +7,11 @@ enum Kind: String { case video, audio, image, pdf, other }
 
 extension URL {
     var kind: Kind {
-        guard let type = UTType(filenameExtension: pathExtension.lowercased()) else { return .other }
+        let ext = pathExtension.lowercased()
+        // Sound files UTType does not always know (WhatsApp voice notes, Opus, AMR…).
+        if ["mp3", "m4a", "aac", "wav", "aif", "aiff", "caf", "flac", "ogg", "oga", "opus", "amr", "wma", "m4b", "mka"].contains(ext) { return .audio }
+        if ["mp4", "mov", "m4v", "3gp", "mkv", "webm", "avi"].contains(ext) { return .video }
+        guard let type = UTType(filenameExtension: ext) else { return .other }
         if type.conforms(to: .movie) || type.conforms(to: .video) { return .video }
         if type.conforms(to: .audio) { return .audio }
         if type.conforms(to: .image) { return .image }
@@ -50,10 +54,14 @@ enum Outputs {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         let target = inbox.appendingPathComponent(String(UUID().uuidString.prefix(6)) + "-" + url.lastPathComponent)
-        do {
-            try FileManager.default.copyItem(at: url, to: target)
-            return target
-        } catch { return nil }
+        // A coordinated read waits for iCloud and other file providers to hand over the whole file.
+        var copied = false
+        var failure: NSError?
+        NSFileCoordinator().coordinate(readingItemAt: url, options: [], error: &failure) { readable in
+            copied = (try? FileManager.default.copyItem(at: readable, to: target)) != nil
+        }
+        if !copied { copied = (try? FileManager.default.copyItem(at: url, to: target)) != nil }
+        return copied ? target : nil
     }
 }
 
@@ -96,9 +104,12 @@ final class Store: ObservableObject {
     @Published var jobs: [Job] = []
     @Published var section: Kind = .video
 
-    func receive(_ urls: [URL]) {
+    /// Brings picked or shared files in; returns how many arrived.
+    @discardableResult
+    func receive(_ urls: [URL]) -> Int {
         let staged = urls.compactMap(Outputs.stage)
         add(staged)
+        return staged.count
     }
 
     func add(_ urls: [URL]) {

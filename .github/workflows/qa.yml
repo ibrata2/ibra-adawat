@@ -1,0 +1,238 @@
+name: QA (every tool on every platform)
+
+# Runs by hand (or from the API) after a release: tries every tool on real sample files on Windows (the released
+# installer), in the iPhone simulator and in an Android emulator, and keeps reports and screenshots as artifacts.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg espeak-ng > /dev/null
+      - run: python3 qa/make_samples.py qa/samples
+      - uses: actions/upload-artifact@v4
+        with:
+          name: samples
+          path: qa/samples
+
+  windows:
+    needs: samples
+    runs-on: windows-latest
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: samples
+          path: qa/samples
+
+      - name: Install the released IBMC
+        run: |
+          gh release download --repo ${{ github.repository }} --pattern IBMC-Setup-x64.exe --dir dl
+          Start-Process dl/IBMC-Setup-x64.exe -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-" -Wait
+          $app = "$env:LOCALAPPDATA\Programs\IBMC"
+          if (!(Test-Path "$app\ibmc-cli.exe")) { Get-ChildItem $env:LOCALAPPDATA\Programs -Recurse -Depth 1 | Select-Object FullName; throw "not installed" }
+          Stop-Process -Name IBMC -ErrorAction SilentlyContinue
+          echo "IBMC_HOME=$app" >> $env:GITHUB_ENV
+          & "$app\ibmc-cli.exe" doctor
+
+      - name: Run every tool
+        run: pwsh qa/windows.ps1 -Cli "$env:IBMC_HOME\ibmc-cli.exe" -Samples qa/samples -Out qa-windows
+
+      - name: Pictures of the windows
+        continue-on-error: true
+        run: |
+          $exe = "$env:IBMC_HOME\IBMC.exe"
+          $shots = "qa-windows/windows"
+          New-Item -ItemType Directory -Force $shots | Out-Null
+          $s = (Resolve-Path qa/samples).Path
+          function Snap($name, $files, $lang) {
+            $out = Join-Path (Resolve-Path $shots) "$name-$lang.png"
+            $a = @("--snapshot-window", $name, "`"$out`"") + ($files | ForEach-Object { "`"$s\$_`"" }) + @("--lang", $lang)
+            $p = Start-Process $exe -ArgumentList $a -PassThru -Wait -NoNewWindow
+            Write-Host "$name $lang -> $($p.ExitCode)"
+          }
+          foreach ($lang in "ar", "en") {
+            Snap "home" @("clip.mp4") $lang
+            Snap "settings" @() $lang
+            Snap "filemenu" @("song.mp3") $lang
+          }
+          # Every tool window with a fitting file.
+          Start-Process $exe -ArgumentList "--snapshot-window", "none", "x.png" -Wait -NoNewWindow -RedirectStandardError known.txt
+          $known = Get-Content known.txt -Raw
+          Write-Host $known
+          if ($known -match 'Known: (.*)') {
+            foreach ($name in ($Matches[1].Trim() -split ' ')) {
+              $file = switch -Regex ($name) {
+                'pdf|organize|merge|split' { "doc.pdf" }
+                'video|trim|speed|frames|crop-video|redact-video|stories|burn|transcribe|whatsapp' { "clip.mp4" }
+                'audio|visualizer|bleep|channels|normalize' { "song.mp3" }
+                'qr' { "text.txt" }
+                default { "photo.jpg" }
+              }
+              Snap $name @($file) "ar"
+            }
+          }
+          # And the real thing on screen.
+          Start-Process $exe
+          Start-Sleep 15
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bmp.Save((Join-Path (Resolve-Path $shots) "screen.png"))
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-windows
+          path: |
+            qa-windows/report.md
+            qa-windows/windows
+
+  ios:
+    needs: samples
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: samples
+          path: qa/samples
+
+      - uses: actions/cache@v4
+        id: voicemodel
+        with:
+          path: ios/IBMC/Resources/VocalModel.mlpackage
+          key: vocalmodel-voc-ft-fp32-v1
+      - uses: actions/setup-python@v5
+        if: steps.voicemodel.outputs.cache-hit != 'true'
+        with:
+          python-version: "3.12"
+      - name: Convert the voice model to Core ML
+        if: steps.voicemodel.outputs.cache-hit != 'true'
+        run: |
+          pip install -q torch onnx onnx2torch coremltools
+          curl -sfL -o voc.onnx https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/UVR-MDX-NET-Voc_FT.onnx
+          mkdir -p ios/IBMC/Resources
+          python - <<'PY'
+          import torch, onnx, onnx2torch, coremltools as ct
+          model = onnx2torch.convert(onnx.load("voc.onnx")).eval()
+          with torch.no_grad():
+              traced = torch.jit.trace(model, torch.zeros(1, 4, 3072, 256), check_trace=False)
+          ml = ct.convert(traced, inputs=[ct.TensorType(name="input", shape=(1, 4, 3072, 256))], outputs=[ct.TensorType(name="output")],
+                          convert_to="mlprogram", compute_precision=ct.precision.FLOAT32, minimum_deployment_target=ct.target.iOS17)
+          ml.save("ios/IBMC/Resources/VocalModel.mlpackage")
+          PY
+
+      - name: Run every tool in the simulator
+        working-directory: ios
+        run: |
+          brew install xcodegen > /dev/null
+          xcodegen generate
+          udid=$(xcrun simctl list devices available | grep -E "iPhone 1[5-9]" | head -1 | grep -oE '[0-9A-F-]{36}')
+          echo "simulator $udid"
+          echo "SIM=$udid" >> $GITHUB_ENV
+          export TEST_RUNNER_IBMC_SAMPLES="$GITHUB_WORKSPACE/qa/samples"
+          xcodebuild test -project IBMC.xcodeproj -scheme IBMC -destination "id=$udid" -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO > test.log 2>&1 || true
+          grep -E "QA \||error:|Test Case|failed|passed" test.log | tail -150 || true
+          ls -la "$GITHUB_WORKSPACE/qa"
+
+      - name: Pictures of the app
+        continue-on-error: true
+        run: |
+          mkdir -p qa-ios
+          cp qa/ios-report.md qa-ios/ 2>/dev/null || grep "QA |" ios/test.log > qa-ios/ios-report.md || true
+          tail -60 ios/test.log > qa-ios/test-tail.log
+          app=$(find ios/build/Build/Products -name IBMC.app -path "*iphonesimulator*" | head -1)
+          xcrun simctl boot "$SIM" 2>/dev/null || true
+          xcrun simctl install "$SIM" "$app"
+          for lang in ar en; do
+            for section in video audio image pdf; do
+              xcrun simctl launch --terminate-running-process "$SIM" com.ibrata2.ibmc -qa.section $section -language $lang
+              sleep 6
+              xcrun simctl io "$SIM" screenshot "qa-ios/$section-$lang.png"
+            done
+            xcrun simctl launch --terminate-running-process "$SIM" com.ibrata2.ibmc -qa.settings YES -language $lang
+            sleep 6
+            xcrun simctl io "$SIM" screenshot "qa-ios/settings-$lang.png"
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-ios
+          path: qa-ios
+
+  android:
+    needs: samples
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: samples
+          path: qa/samples
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Install the SDK, NDK and CMake the app needs
+        working-directory: android
+        run: |
+          ndk=$(sed -n 's/.*ndkVersion = "\(.*\)".*/\1/p' app/build.gradle.kts)
+          sdk=$(sed -n 's/.*compileSdk = \([0-9]*\).*/\1/p' app/build.gradle.kts)
+          cmake=$(sed -n 's/.*version = "\(4[^"]*\)".*/\1/p' app/build.gradle.kts | head -1)
+          sm="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sm" ] || sm=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | tail -1)
+          yes | "$sm" --licenses > /dev/null || true
+          "$sm" "platforms;android-$sdk" > /dev/null 2>&1 || "$sm" "platforms;android-$sdk.0" > /dev/null 2>&1 || true
+          "$sm" "ndk;$ndk" "cmake;$cmake" > /dev/null
+      - name: Fetch the native libraries
+        working-directory: android
+        run: bash tools/fetch-native.sh
+      - name: Build the test APKs
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug assembleDebugAndroidTest -Pibmc.qa=1
+      - name: Run every tool in the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          ram-size: 4096M
+          disk-size: 6000M
+          emulator-boot-timeout: 900
+          working-directory: android
+          script: |
+            ./gradlew --no-daemon connectedDebugAndroidTest -Pibmc.qa=1 || true
+            mkdir -p ../qa-android
+            adb pull /sdcard/Android/data/com.ibrata2.ibmc/files/qa-report.md ../qa-android/ || adb logcat -d -s IBMC-QA > ../qa-android/qa-log.txt
+            adb shell am start -n com.ibrata2.ibmc/com.motalim.adawat.MainActivity; sleep 8; adb exec-out screencap -p > ../qa-android/home.png
+            adb logcat -d | grep -iE "AndroidRuntime|IBMC|FATAL" | tail -200 > ../qa-android/logcat.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-android
+          path: |
+            qa-android
+            android/app/build/reports/androidTests

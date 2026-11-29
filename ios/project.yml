@@ -26,3 +26,19 @@ targets:
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: IBMC/Info.plist
+    scheme:
+      testTargets:
+        - IBMCTests
+  IBMCTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: IBMCTests
+    dependencies:
+      - target: IBMC
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.ibrata2.ibmc.tests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/IBMC.app/IBMC
+        BUNDLE_LOADER: $(TEST_HOST)

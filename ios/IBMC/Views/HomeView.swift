@@ -48,10 +48,23 @@ struct HomeView: View {
         .tint(style.accent)
         .preferredColorScheme(style.scheme)
         .sheet(isPresented: $showSettings) { SettingsView() }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.item], allowsMultipleSelection: true) { result in
-            if case let .success(urls) = result { store.receive(urls) }
+        .sheet(isPresented: $showFiles) {
+            // The system picker copies each file into the app ("asCopy"), downloading iCloud files first, so a picked
+            // song from Files, iCloud Drive, WhatsApp or Telegram always arrives whole.
+            DocumentPicker { urls in
+                let added = store.receive(urls)
+                if added < urls.count {
+                    alert = L.t("\(urls.count - added) files could not be opened.", "\(urls.count - added) ملفات ما انفتحت.")
+                }
+            }
+            .ignoresSafeArea()
         }
         .onChange(of: photoItems) { _, items in load(items) }
+        .onAppear {
+            // For screenshots: "-qa.section audio" and "-qa.settings YES" as launch arguments.
+            if let name = UserDefaults.standard.string(forKey: "qa.section"), let kind = Kind(rawValue: name) { store.section = kind }
+            if UserDefaults.standard.bool(forKey: "qa.settings") { showSettings = true }
+        }
         .alert(alert ?? "", isPresented: Binding(get: { alert != nil }, set: { if !$0 { alert = nil } })) { Button("OK") { alert = nil } }
     }
 
@@ -243,5 +256,28 @@ struct JobRow: View {
         }
         .padding(10)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+}
+
+/// The Files picker, copying what is picked into the app.
+struct DocumentPicker: UIViewControllerRepresentable {
+    let picked: ([URL]) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(picked) }
+
+    func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
+        let types: [UTType] = [.audio, .movie, .video, .image, .pdf, .item]
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: types, asCopy: true)
+        picker.allowsMultipleSelection = true
+        picker.delegate = context.coordinator
+        return picker
+    }
+
+    func updateUIViewController(_ controller: UIDocumentPickerViewController, context: Context) {}
+
+    final class Coordinator: NSObject, UIDocumentPickerDelegate {
+        let picked: ([URL]) -> Void
+        init(_ picked: @escaping ([URL]) -> Void) { self.picked = picked }
+        func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) { picked(urls) }
     }
 }

@@ -37,6 +37,8 @@ public static class Snapshots
             {
                 "welcome0" or "welcome1" or "welcome2" or "welcome3" => WelcomeWindow.Make(name[^1] - '0'),
                 "settings" => SettingsWindow.Make(),
+                "home" => HomeWindow.ForSnapshot(files),
+                "filemenu" => FileMenuWindow.ForSnapshot(files),
                 _ => ToolWindows.Make(name, files),
             };
             if (window == null) { Console.Error.WriteLine($"No window {name}. Known: {string.Join(" ", ToolWindows.Names)}"); return 2; }

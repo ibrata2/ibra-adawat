@@ -28,6 +28,9 @@ public sealed class FileMenuWindow : Window
         _current.ShowAtCursor();
     }
 
+    /// <summary>The menu for --snapshot-window filemenu.</summary>
+    internal static Window ForSnapshot(IReadOnlyList<string> files) => new FileMenuWindow(files);
+
     private FileMenuWindow(IReadOnlyList<string> files)
     {
         _files = files;

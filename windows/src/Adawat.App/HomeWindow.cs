@@ -50,6 +50,14 @@ public sealed class HomeWindow : Window
         _shared.Topmost = false;
     }
 
+    /// <summary>A main window for --snapshot-window home, with <paramref name="files"/> waiting in it.</summary>
+    internal static Window ForSnapshot(IReadOnlyList<string> files)
+    {
+        var window = new HomeWindow();
+        if (files.Count > 0) window.SetReady(files);
+        return window;
+    }
+
     /// <summary>Updates the open main window after a setting changed elsewhere.</summary>
     public static void RefreshShared() => _shared?.Refresh();
 

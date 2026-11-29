@@ -13,7 +13,12 @@ android {
         targetSdk = 37
         versionCode = (providers.gradleProperty("ibmc.versionCode").orNull ?: "1").toInt()
         versionName = providers.gradleProperty("ibmc.versionName").orNull ?: "2.0.0"
-        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+            // The QA run uses an x86_64 emulator.
+            if (providers.gradleProperty("ibmc.qa").isPresent) abiFilters += "x86_64"
+        }
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     // The upload key stays outside the repository: its path and passwords come from ~/.gradle/gradle.properties
@@ -62,6 +67,8 @@ android {
 
     // The Arabic strings are shared with the Windows and Linux apps.
     sourceSets["main"].assets.directories += "../../windows/shared"
+    // Sample files for the QA run, made by qa/make_samples.py.
+    sourceSets["androidTest"].assets.directories += "../../qa/samples"
 }
 
 dependencies {
@@ -93,4 +100,6 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.compose.ui.tooling.preview)
     debugImplementation(libs.compose.ui.tooling)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.junit)
 }
