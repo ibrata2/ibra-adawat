@@ -39,7 +39,10 @@ jobs:
       - name: Install the released IBMC
         run: |
           gh release download --repo ${{ github.repository }} --pattern IBMC-Setup-x64.exe --dir dl
-          Start-Process dl/IBMC-Setup-x64.exe -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-" -Wait
+          # WaitForExit, not -Wait: the installer starts IBMC at the end, and -Wait would wait for that too.
+          $setup = Start-Process dl/IBMC-Setup-x64.exe -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-" -PassThru
+          $setup.WaitForExit()
+          Start-Sleep 5
           $app = "$env:LOCALAPPDATA\Programs\IBMC"
           if (!(Test-Path "$app\ibmc-cli.exe")) { Get-ChildItem $env:LOCALAPPDATA\Programs -Recurse -Depth 1 | Select-Object FullName; throw "not installed" }
           Stop-Process -Name IBMC -ErrorAction SilentlyContinue
@@ -47,7 +50,8 @@ jobs:
           & "$app\ibmc-cli.exe" doctor
 
       - name: Run every tool
-        run: pwsh qa/windows.ps1 -Cli "$env:IBMC_HOME\ibmc-cli.exe" -Samples qa/samples -Out qa-windows
+        timeout-minutes: 90
+        run: pwsh qa/windows.ps1 -Cli "$env:IBMC_HOME\ibmc-cli.exe" -Samples qa/samples -Out qa-windows -Timeout 420
 
       - name: Pictures of the windows
         continue-on-error: true
@@ -59,7 +63,8 @@ jobs:
           function Snap($name, $files, $lang) {
             $out = Join-Path (Resolve-Path $shots) "$name-$lang.png"
             $a = @("--snapshot-window", $name, "`"$out`"") + ($files | ForEach-Object { "`"$s\$_`"" }) + @("--lang", $lang)
-            $p = Start-Process $exe -ArgumentList $a -PassThru -Wait -NoNewWindow
+            $p = Start-Process $exe -ArgumentList $a -PassThru -NoNewWindow
+            if (!$p.WaitForExit(60000)) { $p.Kill() }
             Write-Host "$name $lang -> $($p.ExitCode)"
           }
           foreach ($lang in "ar", "en") {
@@ -68,7 +73,8 @@ jobs:
             Snap "filemenu" @("song.mp3") $lang
           }
           # Every tool window with a fitting file.
-          Start-Process $exe -ArgumentList "--snapshot-window", "none", "x.png" -Wait -NoNewWindow -RedirectStandardError known.txt
+          $k = Start-Process $exe -ArgumentList "--snapshot-window", "none", "x.png" -PassThru -NoNewWindow -RedirectStandardError known.txt
+          if (!$k.WaitForExit(60000)) { $k.Kill() }
           $known = Get-Content known.txt -Raw
           Write-Host $known
           if ($known -match 'Known: (.*)') {
@@ -107,9 +113,7 @@ jobs:
         if: always()
         with:
           name: qa-windows
-          path: |
-            qa-windows/report.md
-            qa-windows/windows
+          path: qa-windows
 
   ios:
     needs: samples
@@ -148,6 +152,7 @@ jobs:
           PY
 
       - name: Run every tool in the simulator
+        timeout-minutes: 70
         working-directory: ios
         run: |
           brew install xcodegen > /dev/null

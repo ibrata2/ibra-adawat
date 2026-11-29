@@ -16,15 +16,30 @@ final class ToolsTests: XCTestCase {
         return ["doc.pdf"]
     }
 
+    /// Resumes only once, whichever of the work and the timer finishes first; the other is left behind.
+    private final class Once: @unchecked Sendable {
+        private let lock = NSLock()
+        private var done = false
+        func take() -> Bool { lock.lock(); defer { lock.unlock() }; if done { return false }; done = true; return true }
+    }
+
     private func run(_ tool: Tool, _ urls: [URL], seconds: Double) async throws -> ([URL], String?) {
         let job = await Job(title: tool.title, files: urls)
-        let report = await Report(job: job)
-        let outputs = try await withThrowingTaskGroup(of: [URL].self) { group in
-            group.addTask { try await tool.run(urls, report) }
-            group.addTask { try await Task.sleep(nanoseconds: UInt64(seconds * 1e9)); throw Timeout() }
-            let first = try await group.next()!
-            group.cancelAll()
-            return first
+        let report = Report(job: job)
+        let once = Once()
+        let outputs: [URL] = try await withCheckedThrowingContinuation { continuation in
+            let work = Task {
+                do {
+                    let value = try await tool.run(urls, report)
+                    if once.take() { continuation.resume(returning: value) }
+                } catch {
+                    if once.take() { continuation.resume(throwing: error) }
+                }
+            }
+            Task {
+                try? await Task.sleep(nanoseconds: UInt64(seconds * 1e9))
+                if once.take() { work.cancel(); continuation.resume(throwing: Timeout()) }
+            }
         }
         return (outputs, report.finish)
     }
@@ -48,7 +63,7 @@ final class ToolsTests: XCTestCase {
                 let start = Date()
                 var result = "OK", message = ""
                 do {
-                    let (outputs, finish) = try await run(tool, urls, seconds: tool.id.contains("speech") ? 90 : 600)
+                    let (outputs, finish) = try await run(tool, urls, seconds: tool.id.contains("speech") ? 60 : 300)
                     let sizes = outputs.map { url -> String in
                         let size = (try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? Int) ?? 0
                         return "\(url.lastPathComponent) (\(size / 1024) KB)"
