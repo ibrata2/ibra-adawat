@@ -26,11 +26,11 @@ public static class ModernControls
         var popup = dark ? "#FF26262A" : "#FFFDFDFD";
         var soft = Hex(Color.FromArgb(0x30, Theme.AccentColor.R, Theme.AccentColor.G, Theme.AccentColor.B));
 
-        var xaml = $$"""
+        var xaml = $$$"""
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <Style TargetType="CheckBox">
-    <Setter Property="Foreground" Value="{{ink}}"/>
+    <Setter Property="Foreground" Value="{{{ink}}}"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     <Setter Property="Template">
@@ -38,17 +38,17 @@ public static class ModernControls
         <ControlTemplate TargetType="CheckBox">
           <Grid Background="Transparent">
             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-            <Border x:Name="box" Width="18" Height="18" CornerRadius="5" BorderThickness="1.5" BorderBrush="{{muted}}" Background="{{field}}" VerticalAlignment="Center">
+            <Border x:Name="box" Width="18" Height="18" CornerRadius="5" BorderThickness="1.5" BorderBrush="{{{muted}}}" Background="{{{field}}}" VerticalAlignment="Center">
               <Path x:Name="mark" Data="M3.5,7.8 L6.6,10.8 L12,4.6" Stroke="White" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
                     StrokeLineJoin="Round" Visibility="Collapsed" FlowDirection="LeftToRight"/>
             </Border>
             <ContentPresenter Grid.Column="1" Margin="9,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True"/>
           </Grid>
           <ControlTemplate.Triggers>
-            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{{accent}}"/></Trigger>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{{{accent}}}"/></Trigger>
             <Trigger Property="IsChecked" Value="True">
-              <Setter TargetName="box" Property="Background" Value="{{accent}}"/>
-              <Setter TargetName="box" Property="BorderBrush" Value="{{accent}}"/>
+              <Setter TargetName="box" Property="Background" Value="{{{accent}}}"/>
+              <Setter TargetName="box" Property="BorderBrush" Value="{{{accent}}}"/>
               <Setter TargetName="mark" Property="Visibility" Value="Visible"/>
             </Trigger>
             <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger>
@@ -59,7 +59,7 @@ public static class ModernControls
   </Style>
 
   <Style TargetType="ComboBoxItem">
-    <Setter Property="Foreground" Value="{{ink}}"/>
+    <Setter Property="Foreground" Value="{{{ink}}}"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="Template">
       <Setter.Value>
@@ -68,10 +68,10 @@ public static class ModernControls
             <ContentPresenter/>
           </Border>
           <ControlTemplate.Triggers>
-            <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="bd" Property="Background" Value="{{hover}}"/></Trigger>
+            <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="bd" Property="Background" Value="{{{hover}}}"/></Trigger>
             <Trigger Property="IsSelected" Value="True">
-              <Setter TargetName="bd" Property="Background" Value="{{soft}}"/>
-              <Setter Property="Foreground" Value="{{accent}}"/>
+              <Setter TargetName="bd" Property="Background" Value="{{{soft}}}"/>
+              <Setter Property="Foreground" Value="{{{accent}}}"/>
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -80,7 +80,7 @@ public static class ModernControls
   </Style>
 
   <Style TargetType="ComboBox">
-    <Setter Property="Foreground" Value="{{ink}}"/>
+    <Setter Property="Foreground" Value="{{{ink}}}"/>
     <Setter Property="MinHeight" Value="32"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
@@ -92,13 +92,13 @@ public static class ModernControls
                           IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
               <ToggleButton.Template>
                 <ControlTemplate TargetType="ToggleButton">
-                  <Border x:Name="bd" CornerRadius="8" Background="{{field}}" BorderBrush="{{hair}}" BorderThickness="1">
-                    <TextBlock Text="&#xE70D;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="10" Foreground="{{muted}}"
+                  <Border x:Name="bd" CornerRadius="8" Background="{{{field}}}" BorderBrush="{{{hair}}}" BorderThickness="1">
+                    <TextBlock Text="&#xE70D;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="10" Foreground="{{{muted}}}"
                                HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,11,0"/>
                   </Border>
                   <ControlTemplate.Triggers>
-                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="BorderBrush" Value="{{accent}}"/></Trigger>
-                    <Trigger Property="IsChecked" Value="True"><Setter TargetName="bd" Property="BorderBrush" Value="{{accent}}"/></Trigger>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="BorderBrush" Value="{{{accent}}}"/></Trigger>
+                    <Trigger Property="IsChecked" Value="True"><Setter TargetName="bd" Property="BorderBrush" Value="{{{accent}}}"/></Trigger>
                   </ControlTemplate.Triggers>
                 </ControlTemplate>
               </ToggleButton.Template>
@@ -106,7 +106,7 @@ public static class ModernControls
             <ContentPresenter IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
                               Margin="12,0,30,0" VerticalAlignment="Center" HorizontalAlignment="Left"/>
             <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
-              <Border Background="{{popup}}" BorderBrush="{{hair}}" BorderThickness="1" CornerRadius="10" Margin="0,4,0,0" Padding="4"
+              <Border Background="{{{popup}}}" BorderBrush="{{{hair}}}" BorderThickness="1" CornerRadius="10" Margin="0,4,0,0" Padding="4"
                       MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer>
               </Border>
