@@ -1,0 +1,24 @@
+جاري تنزيل نموذج فصل الآلات (مرة وحدة بس)
+جاري قراءة الأغنية
+جاري فصل الآلات
+part drums: -12.0 dB
+part bass: -1.5 dB
+part other: -45.6 dB
+part vocals: -10.8 dB
+part guitar: -70.0 dB
+part piano: -10.4 dB
+جاري تنزيل أصوات الآلات (مرة وحدة بس)
+قراءة نوتات: صوت المغني
+عزف: صوت المغني
+قراءة نوتات: آلات ثانية (كمان، عود، وتريات، سنث…)
+عزف: آلات ثانية (كمان، عود، وتريات، سنث…)
+قراءة نوتات: گيتار
+عزف: گيتار
+قراءة نوتات: بيانو وأورگ
+عزف: بيانو وأورگ
+قراءة نوتات: باص
+عزف: باص
+جاري حفظ الأغنية الجديدة
+Replaced 5 parts with new instruments
+D:\a\ibra-adawat\ibra-adawat\qa-windows\instruments\band instruments.wav
+D:\a\ibra-adawat\ibra-adawat\qa-windows\instruments\band notes.mid
