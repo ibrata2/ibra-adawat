@@ -248,6 +248,9 @@ public static class InstrumentSwap
                     for (var i = 0; i < n; i++) { left[i] += stemL[i]; right[i] += stemR[i]; }
                     continue;
                 }
+                // A part that is almost silent in this song (only a little bleed from the others) is not replayed:
+                // its "notes" would be the other instruments' notes.
+                if (analysis.Levels.TryGetValue(part.Id, out var partLevel) && partLevel < -40) continue;
                 var name = L10n.IsArabic ? part.Arabic : part.English;
                 context.Report(L10n.IsArabic ? $"قراءة نوتات: {name}" : $"Reading the notes: {name}");
                 var notes = await Notes(analysis, part.Id, stemL, stemR, context.Cancellation);
@@ -256,7 +259,7 @@ public static class InstrumentSwap
                 context.Report(L10n.IsArabic ? $"عزف: {name}" : $"Playing: {name}");
                 var (playL, playR) = await Task.Run(() => Play(notes, choice, n), context.Cancellation);
                 // The new instrument as loud as the part it replaces.
-                var gain = (float)Math.Clamp(Rms(stemL, stemR) / Math.Max(Rms(playL, playR), 1e-9), 0.2, 6);
+                var gain = (float)Math.Clamp(Rms(stemL, stemR) / Math.Max(Rms(playL, playR), 1e-9), 0, 6);
                 for (var i = 0; i < n; i++) { left[i] += playL[i] * gain; right[i] += playR[i] * gain; }
                 tracks.Add((part.Id, choice, notes));
             }
@@ -543,7 +546,7 @@ public static class InstrumentSwap
             var (part, program, notes) = tracks[index];
             var channel = index >= 9 ? index + 1 : index;   // channel 10 is drums
             using var track = new MemoryStream();
-            var name = Encoding.UTF8.GetBytes(Parts.First(p => p.Id == part).English);
+            var name = Encoding.ASCII.GetBytes(part switch { "vocals" => "Voice", "other" => "Other instruments", "guitar" => "Guitar", "piano" => "Piano", "bass" => "Bass", _ => part });
             Var(track, 0); Bytes(track, 0xFF, 0x03); Var(track, name.Length); track.Write(name);
             if (index == 0) { Var(track, 0); Bytes(track, 0xFF, 0x51, 0x03, 0x07, 0xA1, 0x20); }
             Var(track, 0); Bytes(track, (byte)(0xC0 | channel), (byte)program);
