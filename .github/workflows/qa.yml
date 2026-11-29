@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   samples:
@@ -92,6 +92,17 @@ jobs:
           [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
           $bmp.Save((Join-Path (Resolve-Path $shots) "screen.png"))
 
+      - name: Publish the results to the qa-windows branch
+        if: always()
+        run: |
+          git config user.name "IBMC QA"; git config user.email "qa@users.noreply.github.com"
+          $tmp = Join-Path $env:RUNNER_TEMP "res"; New-Item -ItemType Directory -Force $tmp | Out-Null
+          Copy-Item -Recurse -Force qa-windows/* $tmp
+          git checkout --orphan qa-windows
+          git rm -rf -q . | Out-Null
+          Copy-Item -Recurse -Force "$tmp/*" .
+          git add -A; git commit -q -m "QA results"; git push -f origin qa-windows
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -170,6 +181,17 @@ jobs:
             xcrun simctl io "$SIM" screenshot "qa-ios/settings-$lang.png"
           done
 
+      - name: Publish the results to the qa-ios branch
+        if: always()
+        run: |
+          git config user.name "IBMC QA"; git config user.email "qa@users.noreply.github.com"
+          tmp=$RUNNER_TEMP/res; mkdir -p $tmp; cp -R qa-ios/. $tmp/
+          git checkout --orphan qa-ios
+          git rm -rf -q . > /dev/null
+          git clean -fdxq -e qa-ios -e qa-android || true
+          cp -R $tmp/. .
+          git add -A; git commit -q -m "QA results"; git push -f origin qa-ios
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -226,9 +248,21 @@ jobs:
           script: |
             ./gradlew --no-daemon connectedDebugAndroidTest -Pibmc.qa=1 || true
             mkdir -p ../qa-android
-            adb pull /sdcard/Android/data/com.ibrata2.ibmc/files/qa-report.md ../qa-android/ || adb logcat -d -s IBMC-QA > ../qa-android/qa-log.txt
+            adb pull /sdcard/Android/data/com.ibrata2.ibmc/files/qa-report.md ../qa-android/ || true
+            adb logcat -d -s IBMC-QA > ../qa-android/qa-log.txt || true
             adb shell am start -n com.ibrata2.ibmc/com.motalim.adawat.MainActivity; sleep 8; adb exec-out screencap -p > ../qa-android/home.png
             adb logcat -d | grep -iE "AndroidRuntime|IBMC|FATAL" | tail -200 > ../qa-android/logcat.txt || true
+      - name: Publish the results to the qa-android branch
+        if: always()
+        run: |
+          git config user.name "IBMC QA"; git config user.email "qa@users.noreply.github.com"
+          tmp=$RUNNER_TEMP/res; mkdir -p $tmp; cp -R qa-android/. $tmp/
+          git checkout --orphan qa-android
+          git rm -rf -q . > /dev/null
+          git clean -fdxq -e qa-ios -e qa-android || true
+          cp -R $tmp/. .
+          git add -A; git commit -q -m "QA results"; git push -f origin qa-android
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
