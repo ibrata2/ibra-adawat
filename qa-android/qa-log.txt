@@ -1,0 +1,246 @@
+--------- beginning of main
+11-29 13:02:09.957  4370  4399 I IBMC-QA : | clip.mp4 | media.webm | OK | 17.7 |  clip.webm (3105 KB) |
+11-29 13:02:38.057  4370  4399 I IBMC-QA : | clip.mp4 | media.gif | OK | 28.1 |  clip.gif (3797 KB) |
+11-29 13:02:38.470  4370  4399 I IBMC-QA : | clip.mp4 | media.mp3 | OK | 0.4 |  clip.mp3 (132 KB) |
+11-29 13:02:38.508  4370  4399 I IBMC-QA : | clip.mp4 | media.m4a | OK | 0.0 |  clip.m4a (158 KB) |
+11-29 13:02:50.784  4370  4399 I IBMC-QA : | clip.mp4 | video.compress | OK | 12.3 | Compressed 1 video · already as small as it gets clip compressed.mp4 (3120 KB) |
+11-29 13:02:50.951  4370  4399 I IBMC-QA : | clip.mp4 | video.metadata | OK | 0.2 | Metadata removed from 1 file clip clean.mp4 (1939 KB) |
+11-29 13:02:51.753  4370  4399 I IBMC-QA : | clip.mp4 | video.trim | OK | 0.8 |  clip trimmed.mp4 (2318 KB) |
+11-29 13:02:52.530  4370  4399 I IBMC-QA : | clip.mp4 | video.crop | OK | 0.8 |  clip cropped.mp4 (2318 KB) |
+11-29 13:03:03.834  4370  4399 I IBMC-QA : | clip.mp4 | video.speed | OK | 11.3 |  clip 2x.mp4 (5255 KB) |
+11-29 13:03:03.839  4370  4399 I IBMC-QA : | clip.mp4 | video.frames | FAIL | 0.0 | AdawatException: Add a frame to save. |
+11-29 13:03:04.254  4370  4399 I IBMC-QA : | clip.mp4 | video.split | OK | 0.4 | Saved 1 clip clip clips (4 KB) |
+11-29 13:03:04.256  4370  4399 I IBMC-QA : | clip.mp4 | video.redact | FAIL | 0.0 | AdawatException: Draw at least one redaction. |
+11-29 13:03:04.323  4370  4399 I IBMC-QA : | clip.mp4 | video.rotate | OK | 0.1 |  clip rotated.mp4 (1939 KB) |
+11-29 13:03:04.364  4370  4399 I IBMC-QA : | clip.mp4 | video.mute | OK | 0.0 |  clip muted.mp4 (1781 KB) |
+11-29 13:03:06.051  4370  4399 I IBMC-QA : | clip.mp4 | video.normalize | OK | 1.7 |  clip normalized.mp4 (2322 KB) |
+11-29 13:03:34.843  4370  4399 I IBMC-QA : | clip.mp4 | ibra.vocals | OK | 28.8 | The singer's voice is ready clip vocals.m4a (316 KB) |
+11-29 13:03:56.310  4370  4399 I IBMC-QA : | clip.mp4 | ibra.karaoke | OK | 21.5 | The music without the voice is ready clip music.m4a (316 KB) |
+11-29 13:03:56.404  4370  4399 I IBMC-QA : | vertical.mov | media.mp4 | OK | 0.1 |  vertical.mp4 (4151 KB) |
+11-29 13:04:04.221  4370  4399 I IBMC-QA : | vertical.mov | media.webm | OK | 7.8 |  vertical.webm (1629 KB) |
+11-29 13:04:25.129  4370  4399 I IBMC-QA : | vertical.mov | media.gif | OK | 20.9 |  vertical.gif (4661 KB) |
+11-29 13:04:25.297  4370  4399 I IBMC-QA : | vertical.mov | media.mp3 | OK | 0.2 |  vertical.mp3 (25 KB) |
+11-29 13:04:25.340  4370  4399 I IBMC-QA : | vertical.mov | media.m4a | OK | 0.0 |  vertical.m4a (45 KB) |
+11-29 13:04:34.818  4370  4399 I IBMC-QA : | vertical.mov | video.compress | OK | 9.5 | Compressed 1 video · 30% smaller vertical compressed.mp4 (2893 KB) |
+11-29 13:04:34.900  4370  4399 I IBMC-QA : | vertical.mov | video.metadata | OK | 0.1 | Metadata removed from 1 file vertical clean.mp4 (4151 KB) |
+11-29 13:04:35.143  4370  4399 I IBMC-QA : | vertical.mov | video.trim | OK | 0.2 |  vertical trimmed.mp4 (4534 KB) |
+11-29 13:04:35.370  4370  4399 I IBMC-QA : | vertical.mov | video.crop | OK | 0.2 |  vertical cropped.mp4 (4534 KB) |
+11-29 13:04:45.035  4370  4399 I IBMC-QA : | vertical.mov | video.speed | OK | 9.7 |  vertical 2x.mp4 (5781 KB) |
+11-29 13:04:45.043  4370  4399 I IBMC-QA : | vertical.mov | video.frames | FAIL | 0.0 | AdawatException: Add a frame to save. |
+11-29 13:04:45.275  4370  4399 I IBMC-QA : | vertical.mov | video.split | OK | 0.2 | Saved 1 clip vertical clips (4 KB) |
+11-29 13:04:45.277  4370  4399 I IBMC-QA : | vertical.mov | video.redact | FAIL | 0.0 | AdawatException: Draw at least one redaction. |
+11-29 13:04:45.347  4370  4399 I IBMC-QA : | vertical.mov | video.rotate | OK | 0.1 |  vertical rotated.mp4 (4151 KB) |
+11-29 13:04:45.406  4370  4399 I IBMC-QA : | vertical.mov | video.mute | OK | 0.1 |  vertical muted.mp4 (4107 KB) |
+11-29 13:04:45.988  4370  4399 I IBMC-QA : | vertical.mov | video.normalize | OK | 0.6 |  vertical normalized.mp4 (4572 KB) |
+11-29 13:04:55.052  4370  4399 I IBMC-QA : | vertical.mov | ibra.vocals | OK | 9.1 | The singer's voice is ready vertical vocals.m4a (160 KB) |
+11-29 13:05:03.756  4370  4399 I IBMC-QA : | vertical.mov | ibra.karaoke | OK | 8.7 | The music without the voice is ready vertical music.m4a (160 KB) |
+11-29 13:05:04.093  4370  4399 I IBMC-QA : | song.mp3 | media.m4a | OK | 0.3 |  song.m4a (315 KB) |
+11-29 13:05:04.273  4370  4399 I IBMC-QA : | song.mp3 | media.wav | OK | 0.2 |  song.wav (1722 KB) |
+11-29 13:05:04.541  4370  4399 I IBMC-QA : | song.mp3 | media.flac | OK | 0.3 |  song.flac (301 KB) |
+11-29 13:05:04.782  4370  4399 I IBMC-QA : | song.mp3 | media.aiff | OK | 0.2 |  song.aiff (1722 KB) |
+11-29 13:05:05.103  4370  4399 I IBMC-QA : | song.mp3 | media.ogg | OK | 0.3 |  song.ogg (210 KB) |
+11-29 13:05:05.472  4370  4399 I IBMC-QA : | song.mp3 | media.opus | OK | 0.4 |  song.opus (210 KB) |
+11-29 13:05:22.548  4370  4399 I IBMC-QA : | song.mp3 | ibra.vocals | OK | 17.1 | The singer's voice is ready song vocals.mp3 (241 KB) |
+11-29 13:05:39.691  4370  4399 I IBMC-QA : | song.mp3 | ibra.karaoke | OK | 17.1 | The music without the voice is ready song music.mp3 (198 KB) |
+11-29 13:05:39.994  4370  4399 I IBMC-QA : | song.mp3 | audio.compress | OK | 0.3 | Compressed 1 file · 65% smaller song compressed.mp3 (84 KB) |
+11-29 13:05:39.996  4370  4399 I IBMC-QA : | song.mp3 | audio.metadata | OK | 0.0 | Metadata removed from 1 file song clean.mp3 (235 KB) |
+11-29 13:05:40.406  4370  4399 I IBMC-QA : | song.mp3 | audio.normalize | OK | 0.4 |  song normalized.mp3 (130 KB) |
+11-29 13:05:57.955  4370  4399 I IBMC-QA : | song.mp3 | audio.visualizer | OK | 17.5 |  song visualizer.mp4 (8194 KB) |
+11-29 13:05:58.211  4370  4399 I IBMC-QA : | song.mp3 | audio.trim | OK | 0.3 |  song trimmed.mp3 (122 KB) |
+11-29 13:05:58.439  4370  4399 I IBMC-QA : | song.mp3 | audio.channels | OK | 0.2 |  song mono.mp3 (104 KB) |
+11-29 13:05:58.440  4370  4399 I IBMC-QA : | song.mp3 | audio.bleep | FAIL | 0.0 | AdawatException: Mark at least one part to bleep. |
+11-29 13:05:58.704  4370  4399 I IBMC-QA : | song.m4a | media.mp3 | OK | 0.3 |  song.mp3 (125 KB) |
+11-29 13:05:58.925  4370  4399 I IBMC-QA : | song.m4a | media.wav | OK | 0.2 |  song.wav (1724 KB) |
+11-29 13:05:59.215  4370  4399 I IBMC-QA : | song.m4a | media.flac | OK | 0.3 |  song.flac (328 KB) |
+11-29 13:05:59.428  4370  4399 I IBMC-QA : | song.m4a | media.aiff | OK | 0.2 |  song.aiff (1724 KB) |
+11-29 13:05:59.851  4370  4399 I IBMC-QA : | song.m4a | media.ogg | OK | 0.4 |  song.ogg (210 KB) |
+11-29 13:06:00.218  4370  4399 I IBMC-QA : | song.m4a | media.opus | OK | 0.4 |  song.opus (210 KB) |
+11-29 13:06:17.168  4370  4399 I IBMC-QA : | song.m4a | ibra.vocals | OK | 16.9 | The singer's voice is ready song vocals.m4a (316 KB) |
+11-29 13:06:35.010  4370  4399 I IBMC-QA : | song.m4a | ibra.karaoke | OK | 17.8 | The music without the voice is ready song music.m4a (316 KB) |
+11-29 13:06:35.325  4370  4399 I IBMC-QA : | song.m4a | audio.compress | OK | 0.3 | Compressed 1 file · 54% smaller song compressed.m4a (111 KB) |
+11-29 13:06:35.366  4370  4399 I IBMC-QA : | song.m4a | audio.metadata | OK | 0.0 | Metadata removed from 1 file song clean.m4a (241 KB) |
+11-29 13:06:35.901  4370  4399 I IBMC-QA : | song.m4a | audio.normalize | OK | 0.5 |  song normalized.m4a (315 KB) |
+11-29 13:06:53.422  4370  4399 I IBMC-QA : | song.m4a | audio.visualizer | OK | 17.5 |  song visualizer.mp4 (8222 KB) |
+11-29 13:06:53.786  4370  4399 I IBMC-QA : | song.m4a | audio.trim | OK | 0.4 |  song trimmed.m4a (315 KB) |
+11-29 13:06:54.181  4370  4399 I IBMC-QA : | song.m4a | audio.channels | OK | 0.4 |  song mono.m4a (315 KB) |
+11-29 13:06:54.183  4370  4399 I IBMC-QA : | song.m4a | audio.bleep | FAIL | 0.0 | AdawatException: Mark at least one part to bleep. |
+11-29 13:06:54.307  4370  4399 I IBMC-QA : | song.wav | media.mp3 | OK | 0.1 |  song.mp3 (119 KB) |
+11-29 13:06:54.439  4370  4399 I IBMC-QA : | song.wav | media.m4a | OK | 0.1 |  song.m4a (315 KB) |
+11-29 13:06:54.523  4370  4399 I IBMC-QA : | song.wav | media.flac | OK | 0.1 |  song.flac (299 KB) |
+11-29 13:06:54.583  4370  4399 I IBMC-QA : | song.wav | media.aiff | OK | 0.1 |  song.aiff (1722 KB) |
+11-29 13:06:54.843  4370  4399 I IBMC-QA : | song.wav | media.ogg | OK | 0.3 |  song.ogg (210 KB) |
+11-29 13:06:55.092  4370  4399 I IBMC-QA : | song.wav | media.opus | OK | 0.2 |  song.opus (210 KB) |
+11-29 13:07:11.911  4370  4399 I IBMC-QA : | song.wav | ibra.vocals | OK | 16.8 | The singer's voice is ready song vocals.wav (1722 KB) |
+11-29 13:07:28.835  4370  4399 I IBMC-QA : | song.wav | ibra.karaoke | OK | 16.9 | The music without the voice is ready song music.wav (1722 KB) |
+11-29 13:07:28.976  4370  4399 I IBMC-QA : | song.wav | audio.compress | OK | 0.1 | Compressed 1 file · 78% smaller song compressed.m4a (393 KB) |
+11-29 13:07:28.981  4370  4399 I IBMC-QA : | song.wav | audio.metadata | OK | 0.0 | Metadata removed from 1 file song clean.wav (1722 KB) |
+11-29 13:07:29.085  4370  4399 I IBMC-QA : | song.wav | audio.normalize | OK | 0.1 |  song normalized.wav (1722 KB) |
+11-29 13:07:46.020  4370  4399 I IBMC-QA : | song.wav | audio.visualizer | OK | 16.9 |  song visualizer.mp4 (8204 KB) |
+11-29 13:07:46.083  4370  4399 I IBMC-QA : | song.wav | audio.trim | OK | 0.1 |  song trimmed.wav (1722 KB) |
+11-29 13:07:46.152  4370  4399 I IBMC-QA : | song.wav | audio.channels | OK | 0.1 |  song mono.wav (861 KB) |
+11-29 13:07:46.154  4370  4399 I IBMC-QA : | song.wav | audio.bleep | FAIL | 0.0 | AdawatException: Mark at least one part to bleep. |
+11-29 13:07:46.317  4370  4399 I IBMC-QA : | song.flac | media.mp3 | OK | 0.2 |  song.mp3 (119 KB) |
+11-29 13:07:46.484  4370  4399 I IBMC-QA : | song.flac | media.m4a | OK | 0.2 |  song.m4a (315 KB) |
+11-29 13:07:46.563  4370  4399 I IBMC-QA : | song.flac | media.wav | OK | 0.1 |  song.wav (1722 KB) |
+11-29 13:07:46.637  4370  4399 I IBMC-QA : | song.flac | media.aiff | OK | 0.1 |  song.aiff (1722 KB) |
+11-29 13:07:46.888  4370  4399 I IBMC-QA : | song.flac | media.ogg | OK | 0.3 |  song.ogg (210 KB) |
+11-29 13:07:47.123  4370  4399 I IBMC-QA : | song.flac | media.opus | OK | 0.2 |  song.opus (210 KB) |
+11-29 13:08:09.467  4370  4399 I IBMC-QA : | song.flac | ibra.vocals | OK | 22.3 | The singer's voice is ready song vocals.flac (685 KB) |
+11-29 13:08:26.361  4370  4399 I IBMC-QA : | song.flac | ibra.karaoke | OK | 16.9 | The music without the voice is ready song music.flac (653 KB) |
+11-29 13:08:26.573  4370  4399 I IBMC-QA : | song.flac | audio.compress | OK | 0.2 | Compressed 1 file · 54% smaller song compressed.m4a (119 KB) |
+11-29 13:08:26.576  4370  4399 I IBMC-QA : | song.flac | audio.metadata | OK | 0.0 | Metadata removed from 1 file song clean.flac (249 KB) |
+11-29 13:08:26.784  4370  4399 I IBMC-QA : | song.flac | audio.normalize | OK | 0.2 |  song normalized.flac (317 KB) |
+11-29 13:08:44.212  4370  4399 I IBMC-QA : | song.flac | audio.visualizer | OK | 17.4 |  song visualizer.mp4 (8204 KB) |
+11-29 13:08:44.368  4370  4399 I IBMC-QA : | song.flac | audio.trim | OK | 0.2 |  song trimmed.flac (299 KB) |
+11-29 13:08:44.496  4370  4399 I IBMC-QA : | song.flac | audio.channels | OK | 0.1 |  song mono.flac (298 KB) |
+11-29 13:08:44.498  4370  4399 I IBMC-QA : | song.flac | audio.bleep | FAIL | 0.0 | AdawatException: Mark at least one part to bleep. |
+11-29 13:08:44.549  4370  4399 I IBMC-QA : | speech.wav | media.mp3 | OK | 0.1 |  speech.mp3 (55 KB) |
+11-29 13:08:44.628  4370  4399 I IBMC-QA : | speech.wav | media.m4a | OK | 0.1 |  speech.m4a (92 KB) |
+11-29 13:08:44.681  4370  4399 I IBMC-QA : | speech.wav | media.flac | OK | 0.1 |  speech.flac (137 KB) |
+11-29 13:08:44.719  4370  4399 I IBMC-QA : | speech.wav | media.aiff | OK | 0.0 |  speech.aiff (239 KB) |
+11-29 13:08:44.845  4370  4399 I IBMC-QA : | speech.wav | media.ogg | OK | 0.1 |  speech.ogg (149 KB) |
+11-29 13:08:44.976  4370  4399 I IBMC-QA : | speech.wav | media.opus | OK | 0.1 |  speech.opus (149 KB) |
+11-29 13:09:01.903  4370  4399 I IBMC-QA : | speech.wav | ibra.vocals | OK | 16.9 | The singer's voice is ready speech vocals.wav (1322 KB) |
+11-29 13:09:18.622  4370  4399 I IBMC-QA : | speech.wav | ibra.karaoke | OK | 16.7 | The music without the voice is ready speech music.wav (1322 KB) |
+11-29 13:09:18.691  4370  4399 I IBMC-QA : | speech.wav | audio.compress | OK | 0.1 | Compressed 1 file · 62% smaller speech compressed.m4a (92 KB) |
+11-29 13:09:18.693  4370  4399 I IBMC-QA : | speech.wav | audio.metadata | OK | 0.0 | Metadata removed from 1 file speech clean.wav (239 KB) |
+11-29 13:09:18.742  4370  4399 I IBMC-QA : | speech.wav | audio.normalize | OK | 0.0 |  speech normalized.wav (239 KB) |
+11-29 13:09:32.104  4370  4399 I IBMC-QA : | speech.wav | audio.visualizer | OK | 13.4 |  speech visualizer.mp4 (5748 KB) |
+11-29 13:09:32.136  4370  4399 I IBMC-QA : | speech.wav | audio.trim | OK | 0.0 |  speech trimmed.wav (239 KB) |
+11-29 13:09:32.158  4370  4399 I IBMC-QA : | speech.wav | audio.channels | OK | 0.0 |  speech mono.wav (239 KB) |
+11-29 13:09:32.161  4370  4399 I IBMC-QA : | speech.wav | audio.bleep | FAIL | 0.0 | AdawatException: Mark at least one part to bleep. |
+11-29 13:09:32.251  4370  4399 I IBMC-QA : | photo.jpg | image.png | OK | 0.1 |  photo.png (326 KB) |
+11-29 13:09:32.740  4370  4399 I IBMC-QA : | photo.jpg | image.heic | OK | 0.5 |  photo.heic (106 KB) |
+11-29 13:09:32.834  4370  4399 I IBMC-QA : | photo.jpg | image.webp | OK | 0.1 |  photo.webp (58 KB) |
+11-29 13:09:33.003  4370  4399 I IBMC-QA : | photo.jpg | image.tiff | OK | 0.2 |  photo.tiff (6662 KB) |
+11-29 13:09:34.407  4370  4399 I IBMC-QA : | photo.jpg | image.gif | OK | 1.4 |  photo.gif (92 KB) |
+11-29 13:09:34.612  4370  4399 I IBMC-QA : | photo.jpg | image.bmp | OK | 0.2 |  photo.bmp (6662 KB) |
+11-29 13:09:34.628  4370  4399 I IBMC-QA : | photo.jpg | image.ico | OK | 0.0 |  photo.ico (21 KB) |
+11-29 13:09:34.676  4370  4399 I IBMC-QA : | photo.jpg | image.pdf | OK | 0.0 |  photo.pdf (384 KB) |
+11-29 13:09:34.695  4370  4399 I IBMC-QA : | photo.jpg | image.compress | OK | 0.0 | Compressed 1 image · 40% smaller photo compressed.jpg (56 KB) |
+11-29 13:09:34.697  4370  4399 I IBMC-QA : | photo.jpg | image.metadata | OK | 0.0 |  photo clean.jpg (95 KB) |
+11-29 13:09:34.726  4370  4399 I IBMC-QA : | photo.jpg | image.edit | OK | 0.0 |  photo edited.jpg (101 KB) |
+11-29 13:09:34.749  4370  4399 I IBMC-QA : | photo.jpg | image.annotate | OK | 0.0 |  photo annotated.jpg (101 KB) |
+11-29 13:09:34.817  4370  4399 I IBMC-QA : | photo.jpg | image.frame | OK | 0.1 |  photo framed.jpg (130 KB) |
+11-29 13:09:34.845  4370  4399 I IBMC-QA : | photo.jpg | image.crop | OK | 0.0 |  photo cropped.jpg (92 KB) |
+11-29 13:09:34.865  4370  4399 I IBMC-QA : | photo.jpg | image.redact | OK | 0.0 |  photo redacted.jpg (101 KB) |
+11-29 13:09:34.869  4370  4399 I IBMC-QA : | photo.jpg | image.rotate | OK | 0.0 |  photo rotated.jpg (95 KB) |
+11-29 13:09:35.066  4370  4399 I IBMC-QA : | photo.jpg | image.ocr | FAIL | 0.2 | AdawatException: No text found |
+11-29 13:09:35.633  4370  4399 I IBMC-QA : | photo.jpg | image.qr | FAIL | 0.6 | AdawatException: No QR codes found |
+11-29 13:09:35.645  4370  4399 I IBMC-QA : | person.png | image.jpg | OK | 0.0 |  person.jpg (8 KB) |
+11-29 13:09:35.902  4370  4399 I IBMC-QA : | person.png | image.heic | OK | 0.3 |  person.heic (1 KB) |
+11-29 13:09:35.935  4370  4399 I IBMC-QA : | person.png | image.webp | OK | 0.0 |  person.webp (2 KB) |
+11-29 13:09:35.967  4370  4399 I IBMC-QA : | person.png | image.tiff | OK | 0.0 |  person.tiff (2500 KB) |
+11-29 13:09:36.934  4370  4399 I IBMC-QA : | person.png | image.gif | OK | 1.0 |  person.gif (3 KB) |
+11-29 13:09:36.968  4370  4399 I IBMC-QA : | person.png | image.bmp | OK | 0.0 |  person.bmp (2500 KB) |
+11-29 13:09:36.981  4370  4399 I IBMC-QA : | person.png | image.ico | OK | 0.0 |  person.ico (2 KB) |
+11-29 13:09:36.999  4370  4399 I IBMC-QA : | person.png | image.pdf | OK | 0.0 |  person.pdf (6 KB) |
+11-29 13:09:37.010  4370  4399 I IBMC-QA : | person.png | image.compress | FAIL | 0.0 | AdawatException: Already as small as this preset gets. Try Strong or a target size. |
+11-29 13:09:37.011  4370  4399 I IBMC-QA : | person.png | image.metadata | OK | 0.0 |  person clean.png (3 KB) |
+11-29 13:09:37.039  4370  4399 I IBMC-QA : | person.png | image.edit | OK | 0.0 |  person edited.png (3 KB) |
+11-29 13:09:37.070  4370  4399 I IBMC-QA : | person.png | image.annotate | OK | 0.0 |  person annotated.png (3 KB) |
+11-29 13:09:37.135  4370  4399 I IBMC-QA : | person.png | image.frame | OK | 0.1 |  person framed.png (44 KB) |
+11-29 13:09:37.163  4370  4399 I IBMC-QA : | person.png | image.crop | OK | 0.0 |  person cropped.png (3 KB) |
+11-29 13:09:37.187  4370  4399 I IBMC-QA : | person.png | image.redact | OK | 0.0 |  person redacted.png (3 KB) |
+11-29 13:09:37.213  4370  4399 I IBMC-QA : | person.png | image.rotate | OK | 0.0 |  person rotated.png (3 KB) |
+11-29 13:09:37.308  4370  4399 I IBMC-QA : | person.png | image.ocr | FAIL | 0.1 | AdawatException: No text found |
+11-29 13:09:37.452  4370  4399 I IBMC-QA : | person.png | image.qr | FAIL | 0.1 | AdawatException: No QR codes found |
+11-29 13:09:37.591  4370  4399 I IBMC-QA : | art.webp | image.png | OK | 0.1 |  art.png (529 KB) |
+11-29 13:09:37.603  4370  4399 I IBMC-QA : | art.webp | image.jpg | OK | 0.0 |  art.jpg (91 KB) |
+11-29 13:09:37.863  4370  4399 I IBMC-QA : | art.webp | image.heic | OK | 0.3 |  art.heic (149 KB) |
+11-29 13:09:37.904  4370  4399 I IBMC-QA : | art.webp | image.tiff | OK | 0.0 |  art.tiff (3072 KB) |
+11-29 13:09:39.960  4370  4399 I IBMC-QA : | art.webp | image.gif | OK | 2.1 |  art.gif (200 KB) |
+11-29 13:09:39.997  4370  4399 I IBMC-QA : | art.webp | image.bmp | OK | 0.0 |  art.bmp (3072 KB) |
+11-29 13:09:40.035  4370  4399 I IBMC-QA : | art.webp | image.ico | OK | 0.0 |  art.ico (108 KB) |
+11-29 13:09:40.083  4370  4399 I IBMC-QA : | art.webp | image.pdf | OK | 0.0 |  art.pdf (695 KB) |
+11-29 13:09:40.130  4370  4399 I IBMC-QA : | art.webp | image.compress | OK | 0.0 | Compressed 1 image · 9% smaller art compressed.webp (34 KB) |
+11-29 13:09:40.132  4370  4399 I IBMC-QA : | art.webp | image.metadata | OK | 0.0 |  art clean.webp (38 KB) |
+11-29 13:09:40.192  4370  4399 I IBMC-QA : | art.webp | image.edit | OK | 0.1 |  art edited.webp (56 KB) |
+11-29 13:09:40.249  4370  4399 I IBMC-QA : | art.webp | image.annotate | OK | 0.1 |  art annotated.webp (56 KB) |
+11-29 13:09:40.398  4370  4399 I IBMC-QA : | art.webp | image.frame | OK | 0.1 |  art framed.webp (63 KB) |
+11-29 13:09:40.452  4370  4399 I IBMC-QA : | art.webp | image.crop | OK | 0.1 |  art cropped.webp (54 KB) |
+11-29 13:09:40.506  4370  4399 I IBMC-QA : | art.webp | image.redact | OK | 0.1 |  art redacted.webp (56 KB) |
+11-29 13:09:40.577  4370  4399 I IBMC-QA : | art.webp | image.rotate | OK | 0.1 |  art rotated.webp (77 KB) |
+11-29 13:09:40.680  4370  4399 I IBMC-QA : | art.webp | image.ocr | FAIL | 0.1 | AdawatException: No text found |
+11-29 13:09:40.888  4370  4399 I IBMC-QA : | art.webp | image.qr | FAIL | 0.2 | AdawatException: No QR codes found |
+11-29 13:09:42.007  4370  4399 I IBMC-QA : | doc.pdf | pdf.docx | OK | 1.1 |  doc.docx (3 KB) |
+11-29 13:09:42.269  4370  4399 I IBMC-QA : | doc.pdf | pdf.pptx | OK | 0.3 |  doc.pptx (41 KB) |
+11-29 13:09:42.685  4370  4399 I IBMC-QA : | doc.pdf | pdf.epub | OK | 0.4 |  doc.epub (2 KB) |
+11-29 13:09:43.140  4370  4399 I IBMC-QA : | doc.pdf | pdf.md | OK | 0.5 |  doc.md (0 KB) |
+11-29 13:09:43.702  4370  4399 I IBMC-QA : | doc.pdf | pdf.png | OK | 0.6 |  doc pages (4 KB) |
+11-29 13:09:43.849  4370  4399 I IBMC-QA : | doc.pdf | pdf.jpg | OK | 0.1 |  doc pages (4 KB) |
+11-29 13:09:44.252  4370  4399 I IBMC-QA : | doc.pdf | pdf.txt | OK | 0.4 |  doc.txt (0 KB) |
+11-29 13:09:44.265  4370  4399 I IBMC-QA : | doc.pdf | pdf.xlsx | OK | 0.0 |  doc.xlsx (2 KB) |
+11-29 13:09:44.276  4370  4399 I IBMC-QA : | doc.pdf | pdf.compress | FAIL | 0.0 | AdawatException: These PDFs are already as small as they get |
+11-29 13:09:44.285  4370  4399 I IBMC-QA : | doc.pdf | pdf.metadata | OK | 0.0 | Metadata removed from 1 PDF doc clean.pdf (0 KB) |
+11-29 13:09:44.287  4370  4399 I IBMC-QA : | doc.pdf | pdf.organize | FAIL | 0.0 | AdawatException: No pages left |
+11-29 13:09:44.306  4370  4399 I IBMC-QA : | doc.pdf | pdf.split | OK | 0.0 |  doc pages (4 KB) |
+11-29 13:09:44.724  4370  4399 I IBMC-QA : | doc.pdf | pdf.ocr | OK | 0.4 | Text copied to clipboard doc.txt (0 KB) |
+11-29 13:09:44.871  4370  4399 I IBMC-QA : | notes.md | doc.pdf | OK | 0.1 |  notes.pdf (22 KB) |
+11-29 13:09:44.893  4370  4399 I IBMC-QA : | notes.md | doc.docx | OK | 0.0 |  notes.docx (3 KB) |
+11-29 13:09:44.911  4370  4399 I IBMC-QA : | notes.md | doc.epub | OK | 0.0 |  notes.epub (2 KB) |
+11-29 13:09:44.924  4370  4399 I IBMC-QA : | notes.md | doc.txt | OK | 0.0 |  notes.txt (0 KB) |
+11-29 13:09:44.938  4370  4399 I IBMC-QA : | notes.md | doc.rtf | OK | 0.0 |  notes.rtf (0 KB) |
+11-29 13:09:44.949  4370  4399 I IBMC-QA : | notes.md | doc.html | OK | 0.0 |  notes.html (1 KB) |
+11-29 13:09:45.020  4370  4399 I IBMC-QA : | notes.md | doc.odt | OK | 0.1 |  notes.odt (1 KB) |
+11-29 13:09:45.181  4370  4399 I IBMC-QA : | notes.md | text.qr | OK | 0.2 |  notes QR.png (8 KB) |
+11-29 13:09:45.189  4370  4399 I IBMC-QA : | table.csv | sheet.xlsx | OK | 0.0 |  table.xlsx (2 KB) |
+11-29 13:09:45.192  4370  4399 I IBMC-QA : | table.csv | sheet.ods | OK | 0.0 |  table.ods (0 KB) |
+11-29 13:09:45.195  4370  4399 I IBMC-QA : | table.csv | sheet.tsv | OK | 0.0 |  table.tsv (0 KB) |
+11-29 13:09:45.200  4370  4399 I IBMC-QA : | table.csv | sheet.pdf | OK | 0.0 |  table.pdf (11 KB) |
+11-29 13:09:45.205  4370  4399 I IBMC-QA : | table.csv | sheet.html | OK | 0.0 |  table.html (1 KB) |
+11-29 13:09:45.220  4370  4399 I IBMC-QA : | text.txt | doc.pdf | OK | 0.0 |  text.pdf (77 KB) |
+11-29 13:09:45.227  4370  4399 I IBMC-QA : | text.txt | doc.docx | OK | 0.0 |  text.docx (3 KB) |
+11-29 13:09:45.231  4370  4399 I IBMC-QA : | text.txt | doc.epub | OK | 0.0 |  text.epub (2 KB) |
+11-29 13:09:45.232  4370  4399 I IBMC-QA : | text.txt | doc.md | OK | 0.0 |  text.md (0 KB) |
+11-29 13:09:45.234  4370  4399 I IBMC-QA : | text.txt | doc.rtf | OK | 0.0 |  text.rtf (0 KB) |
+11-29 13:09:45.237  4370  4399 I IBMC-QA : | text.txt | doc.html | OK | 0.0 |  text.html (0 KB) |
+11-29 13:09:45.240  4370  4399 I IBMC-QA : | text.txt | doc.odt | OK | 0.0 |  text.odt (0 KB) |
+11-29 13:09:45.306  4370  4399 I IBMC-QA : | text.txt | text.qr | OK | 0.1 |  text QR.png (7 KB) |
+11-29 13:09:45.314  4370  4399 I IBMC-QA : | bundle.zip | archive.to-tar | OK | 0.0 |  bundle.tar (3 KB) |
+11-29 13:09:45.317  4370  4399 I IBMC-QA : | bundle.zip | archive.to-tgz | OK | 0.0 |  bundle.tar.gz (0 KB) |
+11-29 13:09:45.320  4370  4399 I IBMC-QA : | bundle.zip | archive.extract | OK | 0.0 |  bundle (4 KB) |
+11-29 13:09:45.562  4370  4399 I IBMC-QA : | clip.mp4 + clip2.mp4 | media.mp4 | OK | 0.2 |  clip.mp4 (1939 KB), clip2.mp4 (47 KB) |
+11-29 13:10:00.661  4370  4399 I IBMC-QA : | clip.mp4 + clip2.mp4 | media.webm | OK | 15.1 |  clip.webm (3105 KB), clip2.webm (107 KB) |
+11-29 13:10:20.026  4370  4399 I IBMC-QA : | clip.mp4 + clip2.mp4 | media.gif | OK | 19.4 |  clip.gif (3797 KB), clip2.gif (379 KB) |
+11-29 13:10:20.469  4370  4399 I IBMC-QA : | clip.mp4 + clip2.mp4 | media.mp3 | OK | 0.4 |  clip.mp3 (132 KB), clip2.mp3 (22 KB) |
+11-29 13:10:20.602  4370  4399 I IBMC-QA : | clip.mp4 + clip2.mp4 | media.m4a | OK | 0.1 |  clip.m4a (158 KB), clip2.m4a (37 KB) |
+11-29 13:10:33.224  4370  4399 I IBMC-QA : | clip.mp4 + clip2.mp4 | video.compress | OK | 12.6 | Compressed 2 videos · already as small as it gets clip compressed.mp4 (3120 KB), clip2 compressed.mp4 (475 KB) |
+11-29 13:10:33.400  4370  4399 I IBMC-QA : | clip.mp4 + clip2.mp4 | video.metadata | OK | 0.2 | Metadata removed from 2 files clip clean.mp4 (1939 KB), clip2 clean.mp4 (47 KB) |
+11-29 13:10:46.038  4370  4399 I IBMC-QA : | clip.mp4 + clip2.mp4 | video.join | OK | 12.6 | Joined 2 videos clip joined.mp4 (5513 KB) |
+11-29 13:10:46.246  4370  4399 I IBMC-QA : | clip.mp4 + clip2.mp4 | video.rotate | OK | 0.2 |  clip rotated.mp4 (1939 KB), clip2 rotated.mp4 (47 KB) |
+11-29 13:10:46.336  4370  4399 I IBMC-QA : | clip.mp4 + clip2.mp4 | video.mute | OK | 0.1 |  clip muted.mp4 (1781 KB), clip2 muted.mp4 (9 KB) |
+11-29 13:10:47.851  4370  4399 I IBMC-QA : | clip.mp4 + clip2.mp4 | video.normalize | OK | 1.5 |  clip normalized.mp4 (2322 KB), clip2 normalized.mp4 (461 KB) |
+11-29 13:11:07.003  4370  4399 I IBMC-QA : | clip.mp4 + clip2.mp4 | ibra.vocals | OK | 19.2 | Separated the voice from 2 files clip vocals.m4a (316 KB), clip2 vocals.m4a (128 KB) |
+11-29 13:11:25.822  4370  4399 I IBMC-QA : | clip.mp4 + clip2.mp4 | ibra.karaoke | OK | 18.8 | Removed the voice from 2 files clip music.m4a (316 KB), clip2 music.m4a (128 KB) |
+11-29 13:11:26.566  4370  4399 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.docx | OK | 0.7 |  doc.docx (3 KB), doc2.docx (3 KB) |
+11-29 13:11:26.955  4370  4399 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.pptx | OK | 0.4 |  doc.pptx (41 KB), doc2.pptx (15 KB) |
+11-29 13:11:27.546  4370  4399 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.epub | OK | 0.6 |  doc.epub (2 KB), doc2.epub (2 KB) |
+11-29 13:11:28.143  4370  4399 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.md | OK | 0.6 |  doc.md (0 KB), doc2.md (0 KB) |
+11-29 13:11:28.988  4370  4399 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.png | OK | 0.8 |  doc pages (4 KB), doc2.png (56 KB) |
+11-29 13:11:29.365  4370  4399 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.jpg | OK | 0.4 |  doc pages (4 KB), doc2.jpg (63 KB) |
+11-29 13:11:30.041  4370  4399 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.txt | OK | 0.7 |  doc.txt (0 KB), doc2.txt (0 KB) |
+11-29 13:11:30.058  4370  4399 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.xlsx | OK | 0.0 |  doc.xlsx (2 KB), doc2.xlsx (2 KB) |
+11-29 13:11:30.074  4370  4399 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.compress | FAIL | 0.0 | AdawatException: These PDFs are already as small as they get |
+11-29 13:11:30.091  4370  4399 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.metadata | OK | 0.0 | Metadata removed from 2 PDFs doc clean.pdf (0 KB), doc2 clean.pdf (0 KB) |
+11-29 13:11:30.115  4370  4399 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.merge | OK | 0.0 | Merged 2 PDFs · 3 pages doc merged.pdf (1 KB) |
+11-29 13:11:30.132  4370  4399 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.split | FAIL | 0.0 | AdawatException: doc2.pdf has no pages |
+11-29 13:11:30.729  4370  4399 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.ocr | OK | 0.6 | Text copied to clipboard doc.txt (0 KB), doc2.txt (0 KB) |
+11-29 13:11:30.897  4370  4399 I IBMC-QA : | photo.jpg + person.png | image.png | OK | 0.2 |  photo.png (326 KB), person.png (3 KB) |
+11-29 13:11:30.943  4370  4399 I IBMC-QA : | photo.jpg + person.png | image.jpg | OK | 0.0 |  photo.jpg (95 KB), person.jpg (8 KB) |
+11-29 13:11:32.142  4370  4399 I IBMC-QA : | photo.jpg + person.png | image.heic | OK | 1.2 |  photo.heic (106 KB), person.heic (1 KB) |
+11-29 13:11:32.287  4370  4399 I IBMC-QA : | photo.jpg + person.png | image.webp | OK | 0.1 |  photo.webp (58 KB), person.webp (2 KB) |
+11-29 13:11:32.416  4370  4399 I IBMC-QA : | photo.jpg + person.png | image.tiff | OK | 0.1 |  photo.tiff (6662 KB), person.tiff (2500 KB) |
+11-29 13:11:35.527  4370  4399 I IBMC-QA : | photo.jpg + person.png | image.gif | OK | 3.1 |  photo.gif (92 KB), person.gif (3 KB) |
+11-29 13:11:35.681  4370  4399 I IBMC-QA : | photo.jpg + person.png | image.bmp | OK | 0.2 |  photo.bmp (6662 KB), person.bmp (2500 KB) |
+11-29 13:11:35.714  4370  4399 I IBMC-QA : | photo.jpg + person.png | image.ico | OK | 0.0 |  photo.ico (21 KB), person.ico (2 KB) |
+11-29 13:11:35.796  4370  4399 I IBMC-QA : | photo.jpg + person.png | image.pdf | OK | 0.1 |  Images.pdf (391 KB) |
+11-29 13:11:35.832  4370  4399 I IBMC-QA : | photo.jpg + person.png | image.compress | OK | 0.0 | Compressed 1 image · 40% smaller photo compressed.jpg (56 KB) |
+11-29 13:11:35.834  4370  4399 I IBMC-QA : | photo.jpg + person.png | image.metadata | OK | 0.0 |  photo clean.jpg (95 KB), person clean.png (3 KB) |
+11-29 13:11:36.011  4370  4399 I IBMC-QA : | photo.jpg + person.png | image.frame | OK | 0.2 |  photo framed.jpg (130 KB), person framed.png (44 KB) |
+11-29 13:11:36.089  4370  4399 I IBMC-QA : | photo.jpg + person.png | image.crop | OK | 0.1 |  photo cropped.jpg (92 KB), person cropped.png (3 KB) |
+11-29 13:11:36.127  4370  4399 I IBMC-QA : | photo.jpg + person.png | image.rotate | OK | 0.0 |  photo rotated.jpg (95 KB), person rotated.png (3 KB) |
+11-29 13:11:36.465  4370  4399 I IBMC-QA : | photo.jpg + person.png | image.ocr | FAIL | 0.3 | AdawatException: No text found |
+11-29 13:11:36.943  4370  4399 I IBMC-QA : | photo.jpg + person.png | image.qr | FAIL | 0.5 | AdawatException: No QR codes found |
+11-29 13:11:37.005  4370  4399 I IBMC-QA : | photo.jpg + person.png | image.topdf | OK | 0.1 |  Images.pdf (391 KB) |
+11-29 13:11:37.064  4370  4399 I IBMC-QA : | photo.jpg + person.png | image.collage | OK | 0.1 |  Collage.jpg (90 KB) |
