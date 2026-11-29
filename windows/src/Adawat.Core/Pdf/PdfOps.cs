@@ -314,7 +314,7 @@ public static class PdfOps
             await Task.Run(() =>
             {
                 using var source = Open(file, PdfDocumentOpenMode.Import);
-                if (source.PageCount < 2) throw new AdawatException($"{Path.GetFileName(file)} has no pages");
+                if (source.PageCount < 2) throw new AdawatException($"{Path.GetFileName(file)} has only one page, so there is nothing to split");
                 Directory.CreateDirectory(folder);
                 for (var index = 0; index < source.PageCount; index++)
                 {

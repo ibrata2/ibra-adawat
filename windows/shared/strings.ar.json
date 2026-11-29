@@ -674,5 +674,6 @@
  "The singer's voice is ready": "صوت المغني جاهز",
  "The music without the voice is ready": "الموسيقى بدون صوت جاهزة",
  "This file has no sound to separate": "هذا الملف ما بيه صوت حتى ينفصل",
- "Waiting for Start": "بانتظار «ابدأ»"
+ "Waiting for Start": "بانتظار «ابدأ»",
+ "No graphics card for the AI enlarger here, so the picture was enlarged the normal way": "ما لكيت كارت شاشة يشغّل التكبير بالذكاء الاصطناعي، فكبّرت الصورة بالطريقة العادية"
 }

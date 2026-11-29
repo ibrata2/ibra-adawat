@@ -129,7 +129,15 @@ public static class Upscale
                 if (m.Success && double.TryParse(m.Groups[1].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out var p)) step(p / 100 * 0.95);
             }, context.Cancellation, Path.GetDirectoryName(Tool));
             if (result.ExitCode != 0 || !File.Exists(enlarged))
-                throw new AdawatException("Enlarging failed. The graphics card driver may need an update: " + IbraTools.LastLine(result));
+            {
+                // No Vulkan graphics card (a virtual machine, an old laptop): enlarge with Lanczos and a light sharpen instead.
+                using var plain = new MagickImage(input);
+                plain.FilterType = FilterType.Lanczos;
+                plain.Resize(new MagickGeometry((uint)(width * factor), (uint)(height * factor)) { IgnoreAspectRatio = true });
+                plain.UnsharpMask(1.2, 0.8, 0.6, 0.02);
+                plain.Write(enlarged, MagickFormat.Png);
+                context.Finish("No graphics card for the AI enlarger here, so the picture was enlarged the normal way");
+            }
             var ext = FileKinds.Ext(file) is "png" or "webp" ? FileKinds.Ext(file) : "jpg";
             var output = Output.PathFor(file, ext, $"x{factor}");
             using (var big = new MagickImage(enlarged))

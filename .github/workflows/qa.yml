@@ -53,6 +53,21 @@ jobs:
         timeout-minutes: 90
         run: pwsh qa/windows.ps1 -Cli "$env:IBMC_HOME\ibmc-cli.exe" -Samples qa/samples -Out qa-windows -Timeout 420
 
+      - name: Speech engine check
+        continue-on-error: true
+        run: |
+          $app = $env:IBMC_HOME
+          $model = Get-ChildItem "$env:APPDATA\IBMC\models" -Filter "ggml-*.bin" | Select-Object -First 1
+          Write-Host "model: $($model.FullName) $($model.Length)"
+          & "$app\tools\ffmpeg.exe" -v error -y -i qa/samples/speech.wav -ac 1 -ar 16000 -c:a pcm_s16le speech16.wav
+          foreach ($l in "auto", "en", "ar") {
+            Write-Host "=== -l $l"
+            & "$app\tools\whisper-cli.exe" -m $model.FullName -f speech16.wav -l $l -t 4 -osrt -of "w-$l" -ml 42 -sow 2>&1 | Select-Object -Last 25
+            Get-Content "w-$l.srt" -ErrorAction SilentlyContinue | Select-Object -First 12
+          }
+          (Get-Content "w-auto.srt" -Raw) | Set-Content qa-windows/whisper-auto.txt
+          Get-Content "$env:APPDATA\IBMC\*.log" -ErrorAction SilentlyContinue | Select-Object -Last 40 | Set-Content qa-windows/logs.txt
+
       - name: Pictures of the windows
         continue-on-error: true
         run: |
@@ -103,9 +118,11 @@ jobs:
         run: |
           git config user.name "IBMC QA"; git config user.email "qa@users.noreply.github.com"
           $tmp = Join-Path $env:RUNNER_TEMP "res"; New-Item -ItemType Directory -Force $tmp | Out-Null
-          Copy-Item -Recurse -Force qa-windows/* $tmp
+          Copy-Item -Force qa-windows/*.md, qa-windows/*.txt $tmp -ErrorAction SilentlyContinue
+          if (Test-Path qa-windows/windows) { Copy-Item -Recurse -Force qa-windows/windows $tmp }
           git checkout --orphan qa-windows
           git rm -rf -q . | Out-Null
+          git clean -fdxq
           Copy-Item -Recurse -Force "$tmp/*" .
           git add -A; git commit -q -m "QA results"; git push -f origin qa-windows
 
@@ -256,7 +273,9 @@ jobs:
             mkdir -p ../qa-android
             adb pull /sdcard/Android/data/com.ibrata2.ibmc/files/qa-report.md ../qa-android/ || true
             adb logcat -d -s IBMC-QA > ../qa-android/qa-log.txt || true
+            adb install -r app/build/outputs/apk/debug/app-debug.apk || true
             adb shell am start -n com.ibrata2.ibmc/com.motalim.adawat.MainActivity; sleep 8; adb exec-out screencap -p > ../qa-android/home.png
+            adb shell input swipe 500 1500 500 400 300; sleep 2; adb exec-out screencap -p > ../qa-android/home-2.png
             adb logcat -d | grep -iE "AndroidRuntime|IBMC|FATAL" | tail -200 > ../qa-android/logcat.txt || true
       - name: Publish the results to the qa-android branch
         if: always()

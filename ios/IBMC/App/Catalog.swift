@@ -51,11 +51,11 @@ enum Catalog {
             Tool(id: "v.m4a", english: "Extract Audio", arabic: "استخراج الصوت", symbol: "waveform", badge: "M4A", kinds: [.video]) { f, r in
                 try await each(f, r) { try await MediaOps.extractAudio($0, progress: $1) } },
             Tool(id: "v.1080", english: "Compress 1080p", arabic: "ضغط 1080p", symbol: "arrow.down.right.and.arrow.up.left", kinds: [.video]) { f, r in
-                try await each(f, r) { try await MediaOps.compress($0, preset: AVAssetExportPreset1920x1080, tag: "1080p", progress: $1) } },
+                try await each(f, r) { try await MediaOps.shrink($0, maxSide: 1920, videoBitrate: 5_000_000, tag: "1080p", progress: $1) } },
             Tool(id: "v.720", english: "Compress 720p", arabic: "ضغط 720p", symbol: "arrow.down.right.and.arrow.up.left", kinds: [.video]) { f, r in
-                try await each(f, r) { try await MediaOps.compress($0, preset: AVAssetExportPreset1280x720, tag: "720p", progress: $1) } },
+                try await each(f, r) { try await MediaOps.shrink($0, maxSide: 1280, videoBitrate: 2_500_000, tag: "720p", progress: $1) } },
             Tool(id: "v.whatsapp", english: "WhatsApp Size", arabic: "حجم واتساب", symbol: "message", kinds: [.video]) { f, r in
-                try await each(f, r) { try await MediaOps.compress($0, preset: AVAssetExportPreset960x540, tag: "whatsapp", progress: $1) } },
+                try await each(f, r) { try await MediaOps.shrink($0, maxSide: 960, videoBitrate: 1_200_000, tag: "whatsapp", progress: $1) } },
             Tool(id: "v.mute", english: "Mute", arabic: "كتم الصوت", symbol: "speaker.slash", kinds: [.video]) { f, r in
                 try await each(f, r) { try await MediaOps.mute($0, progress: $1) } },
             Tool(id: "v.speech.ar", english: "Speech to Text (Arabic)", arabic: "الكلام إلى نص (عربي)", symbol: "captions.bubble", kinds: [.video]) { f, r in

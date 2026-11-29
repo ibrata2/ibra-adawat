@@ -47,7 +47,7 @@ struct HomeView: View {
         }
         .tint(style.accent)
         .preferredColorScheme(style.scheme)
-        .sheet(isPresented: $showSettings) { SettingsView() }
+        .sheet(isPresented: $showSettings) { SettingsView().tint(style.accent) }
         .sheet(isPresented: $showFiles) {
             // The system picker copies each file into the app ("asCopy"), downloading iCloud files first, so a picked
             // song from Files, iCloud Drive, WhatsApp or Telegram always arrives whole.

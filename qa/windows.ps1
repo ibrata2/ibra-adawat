@@ -21,7 +21,7 @@ $n = 0
 $failed = 0
 foreach ($group in $groups) {
   $label = $group -join " + "
-  $paths = $group | ForEach-Object { Join-Path $Samples $_ }
+  $paths = @($group | ForEach-Object { Join-Path $Samples $_ })
   $listing = & $Cli list @paths 2>&1
   $ids = @()
   foreach ($line in $listing) {
@@ -32,7 +32,7 @@ foreach ($group in $groups) {
     $n++
     $dir = Join-Path $work "$n"
     New-Item -ItemType Directory -Force $dir | Out-Null
-    $copies = foreach ($f in $group) { $t = Join-Path $dir $f; Copy-Item (Join-Path $Samples $f) $t; $t }
+    $copies = @(foreach ($f in $group) { $t = Join-Path $dir $f; Copy-Item (Join-Path $Samples $f) $t; $t })
     $stdout = Join-Path $dir "_out.txt"; $stderr = Join-Path $dir "_err.txt"
     $argList = @("run", $id) + ($copies | ForEach-Object { '"' + $_ + '"' })
     $watch = [Diagnostics.Stopwatch]::StartNew()

@@ -123,4 +123,93 @@ enum MediaOps {
         let preset = passthrough ? AVAssetExportPresetPassthrough : (url.kind == .audio ? AVAssetExportPresetAppleM4A : AVAssetExportPresetHighestQuality)
         return try await export(try session(asset, preset), to: output, type: type, metadata: [], progress: progress)
     }
+
+    /// H.264 at a set size and bitrate (never above the original's own bitrate), with AAC sound: a real compression,
+    /// unlike the export presets, which keep or even raise the size of an already small video.
+    static func shrink(_ url: URL, maxSide: CGFloat, videoBitrate: Int, tag: String,
+                       progress: @escaping @Sendable (Double) -> Void) async throws -> URL {
+        let asset = AVURLAsset(url: url)
+        guard let video = try await asset.loadTracks(withMediaType: .video).first else { throw OpError("This file has no picture", "هذا الملف ما بيه صورة") }
+        let audio = try await asset.loadTracks(withMediaType: .audio).first
+        let duration = try await asset.load(.duration)
+        let natural = try await video.load(.naturalSize)
+        let transform = try await video.load(.preferredTransform)
+        let sourceRate = Int(try await video.load(.estimatedDataRate))
+        let fps = try await video.load(.nominalFrameRate)
+        let scale = min(1, maxSide / max(natural.width, natural.height))
+        let width = Int((natural.width * scale / 2).rounded()) * 2
+        let height = Int((natural.height * scale / 2).rounded()) * 2
+        // Smaller pictures need fewer bits; never ask for more than the video already uses.
+        let rate = max(300_000, min(videoBitrate, sourceRate > 0 ? Int(Double(sourceRate) * 0.8) : videoBitrate))
+
+        let output = Outputs.path(for: url, ext: "mp4", suffix: tag)
+        let reader = try AVAssetReader(asset: asset)
+        let videoOut = AVAssetReaderTrackOutput(track: video, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange])
+        videoOut.alwaysCopiesSampleData = false
+        reader.add(videoOut)
+        var audioOut: AVAssetReaderTrackOutput?
+        if let audio {
+            let out = AVAssetReaderTrackOutput(track: audio, outputSettings: [AVFormatIDKey: kAudioFormatLinearPCM])
+            reader.add(out)
+            audioOut = out
+        }
+        let writer = try AVAssetWriter(outputURL: output, fileType: .mp4)
+        writer.shouldOptimizeForNetworkUse = true
+        let videoIn = AVAssetWriterInput(mediaType: .video, outputSettings: [
+            AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: width, AVVideoHeightKey: height,
+            AVVideoScalingModeKey: AVVideoScalingModeResizeAspectFill,
+            AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: rate, AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel,
+                                              AVVideoMaxKeyFrameIntervalKey: max(Int(fps.rounded()) * 2, 30)],
+        ])
+        videoIn.transform = transform
+        videoIn.expectsMediaDataInRealTime = false
+        writer.add(videoIn)
+        var audioIn: AVAssetWriterInput?
+        if audioOut != nil {
+            let input = AVAssetWriterInput(mediaType: .audio, outputSettings: [
+                AVFormatIDKey: kAudioFormatMPEG4AAC, AVNumberOfChannelsKey: 2, AVSampleRateKey: 44100, AVEncoderBitRateKey: 128_000,
+            ])
+            input.expectsMediaDataInRealTime = false
+            writer.add(input)
+            audioIn = input
+        }
+        guard reader.startReading() else { throw reader.error ?? OpError("This file can't be read", "ما أگدر أقرا هذا الملف") }
+        writer.startWriting()
+        writer.startSession(atSourceTime: .zero)
+
+        let total = max(duration.seconds, 0.1)
+        await withTaskGroup(of: Void.self) { group in
+            let queue = DispatchQueue(label: "ibmc.shrink")
+            group.addTask {
+                await withCheckedContinuation { (done: CheckedContinuation<Void, Never>) in
+                    videoIn.requestMediaDataWhenReady(on: queue) {
+                        while videoIn.isReadyForMoreMediaData {
+                            guard let buffer = videoOut.copyNextSampleBuffer() else { videoIn.markAsFinished(); done.resume(); return }
+                            progress(min(CMSampleBufferGetPresentationTimeStamp(buffer).seconds / total, 1))
+                            if !videoIn.append(buffer) { videoIn.markAsFinished(); done.resume(); return }
+                        }
+                    }
+                }
+            }
+            if let audioIn, let audioOut {
+                let audioQueue = DispatchQueue(label: "ibmc.shrink.audio")
+                group.addTask {
+                    await withCheckedContinuation { (done: CheckedContinuation<Void, Never>) in
+                        audioIn.requestMediaDataWhenReady(on: audioQueue) {
+                            while audioIn.isReadyForMoreMediaData {
+                                guard let buffer = audioOut.copyNextSampleBuffer() else { audioIn.markAsFinished(); done.resume(); return }
+                                if !audioIn.append(buffer) { audioIn.markAsFinished(); done.resume(); return }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        await writer.finishWriting()
+        if writer.status != .completed || reader.status == .failed {
+            try? FileManager.default.removeItem(at: output)
+            throw writer.error ?? reader.error ?? OpError("The export did not finish", "ما كمل الحفظ")
+        }
+        return output
+    }
 }
