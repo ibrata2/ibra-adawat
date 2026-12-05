@@ -272,6 +272,29 @@ jobs:
           path: out
           merge-multiple: true
 
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: windows/installer/package
+          path: src
+
+      # A ZIP named after the app and its version, with the installer and two text files (welcome and how to
+      # install). IBMC-Setup-x64.exe itself stays in the release too: the built-in updater downloads it.
+      - name: Make the Windows ZIP
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          version = "2.0.${{ github.run_number }}"
+          package = "src/windows/installer/package"
+          texts = {"1- ترحيب ومعلومات المطور.txt": "welcome.txt", "2- تعليمات التنصيب.txt": "install.txt"}
+          with zipfile.ZipFile(f"out/IBMC-{version}.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+              z.write("out/IBMC-Setup-x64.exe", "IBMC-Setup-x64.exe")
+              for name, source in texts.items():
+                  text = open(f"{package}/{source}", encoding="utf-8").read().replace("{VERSION}", version)
+                  # Windows line endings and a byte-order mark, so Notepad shows the Arabic right on every Windows.
+                  z.writestr(name, "\ufeff".encode("utf-8") + text.replace("\n", "\r\n").encode("utf-8"))
+          PY
+          ls -la out
+
       - name: Publish a release
         uses: softprops/action-gh-release@v2
         with:
@@ -281,4 +304,4 @@ jobs:
           files: out/*
           body: |
             IBMC — Ibrahim Multimedia Converter — نسخة مطوّرة من [أدوات](https://github.com/motalim-ai/adawat) (GPL v3).
-            **ويندوز:** IBMC-Setup-x64.exe · **أندرويد:** IBMC-Android.apk · **آيفون (بدون توقيع):** IBMC-iOS-unsigned.ipa
+            **ويندوز:** IBMC-2.0.${{ github.run_number }}.zip (المفضّل للتنزيل والنشر) أو IBMC-Setup-x64.exe · **أندرويد:** IBMC-Android.apk · **آيفون (بدون توقيع):** IBMC-iOS-unsigned.ipa
