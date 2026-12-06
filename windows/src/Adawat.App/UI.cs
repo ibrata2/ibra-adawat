@@ -207,7 +207,11 @@ public class ToolWindow : Window
         DockPanel.SetDock(line2, Dock.Bottom);
         stack.Children.Add(line2);
         _body.Margin = new Thickness(16);
-        stack.Children.Add(_body);
+        // Long windows (Settings, many options) never run past the screen: the window stops at the work area and the
+        // middle scrolls, while the title and the buttons at the bottom stay where they are.
+        stack.Children.Add(new ScrollViewer { Content = _body, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, PanningMode = PanningMode.VerticalOnly, Focusable = false });
+        MaxHeight = SystemParameters.WorkArea.Height - 16;
+        SizeChanged += (_, _) => KeepOnScreen();
         stack.FlowDirection = Theme.Direction;
         Content = stack;
         KeyDown += (_, e) => { if (e.Key == Key.Escape) Close(); };
@@ -215,6 +219,15 @@ public class ToolWindow : Window
     }
 
     public UIElement Body { set => _body.Content = value; }
+
+    /// <summary>Moves the window up when it grows (a section opens) so its bottom stays on the screen.</summary>
+    private void KeepOnScreen()
+    {
+        var area = SystemParameters.WorkArea;
+        if (double.IsNaN(Top) || ActualHeight <= 0) return;
+        if (Top + ActualHeight > area.Bottom) Top = Math.Max(area.Top + 8, area.Bottom - ActualHeight - 8);
+        if (Top < area.Top) Top = area.Top + 8;
+    }
 
     public void Leading(params UIElement[] items) { foreach (var item in items) { if (item is FrameworkElement f) f.Margin = new Thickness(0, 0, 8, 0); _leading.Children.Add(item); } }
 

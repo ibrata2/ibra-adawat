@@ -3,6 +3,7 @@ using System.Text;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
+using W = DocumentFormat.OpenXml.Wordprocessing;
 
 namespace Adawat.Core.Documents;
 
@@ -184,9 +185,9 @@ public static class CodeDocs
             if (bold) props.Append(new Bold(), new BoldComplexScript());
             return props;
         }
-        Paragraph Line(params OpenXmlElement[] runs)
+        W.Paragraph Line(params OpenXmlElement[] runs)
         {
-            var p = new Paragraph(new ParagraphProperties(new SpacingBetweenLines { Before = "0", After = "0", Line = "264", LineRule = LineSpacingRuleValues.Auto },
+            var p = new W.Paragraph(new ParagraphProperties(new SpacingBetweenLines { Before = "0", After = "0", Line = "264", LineRule = LineSpacingRuleValues.Auto },
                                                           new Justification { Val = JustificationValues.Left }));
             p.Append(runs);
             return p;
