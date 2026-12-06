@@ -21,17 +21,18 @@ public sealed class FileMenuWindow : Window
     private readonly List<Border> _tabs = [];
     private bool _closing;
 
-    public static void Open(IReadOnlyList<string> files)
+    /// <param name="start">The tab to open on; by default Tools, or Convert when the files have no tools.</param>
+    public static void Open(IReadOnlyList<string> files, WheelMode? start = null)
     {
         _current?.CloseMenu();
-        _current = new FileMenuWindow(files);
+        _current = new FileMenuWindow(files, start);
         _current.ShowAtCursor();
     }
 
     /// <summary>The menu for --snapshot-window filemenu.</summary>
     internal static Window ForSnapshot(IReadOnlyList<string> files) => new FileMenuWindow(files);
 
-    private FileMenuWindow(IReadOnlyList<string> files)
+    private FileMenuWindow(IReadOnlyList<string> files, WheelMode? first = null)
     {
         _files = files;
         WindowStyle = WindowStyle.None;
@@ -106,7 +107,8 @@ public sealed class FileMenuWindow : Window
         };
 
         // Tools first; when a file has no tools (a document, say), start on Convert.
-        var start = Catalog.For(WheelMode.Tools, files).Count > 0 ? WheelMode.Tools : WheelMode.Convert;
+        var start = first is { } wanted && Catalog.For(wanted, files).Count > 0 ? wanted
+                    : Catalog.For(WheelMode.Tools, files).Count > 0 ? WheelMode.Tools : WheelMode.Convert;
         ShowMode(start);
 
         Deactivated += (_, _) => CloseMenu();

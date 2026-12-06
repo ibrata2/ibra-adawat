@@ -103,6 +103,10 @@ public sealed class HomeWindow : Window
         outputButton.Click += (_, _) => { var menu = OutputMenu(); menu.PlacementTarget = outputButton; menu.Placement = PlacementMode.Bottom; menu.IsOpen = true; };
         var left = new StackPanel { Orientation = Orientation.Horizontal };
         left.Children.Add(Separator());
+        var addButton = UI.Button(T("Add Files", "إضافة ملفات"), AddFiles, icon: "\uE710");
+        addButton.Margin = new Thickness(4, 0, 4, 0);
+        left.Children.Add(addButton);
+        left.Children.Add(Separator());
         left.Children.Add(outputButton);
         left.Children.Add(ToolButton("", T("Settings", "الإعدادات"), SettingsWindow.Present));
         left.Children.Add(Separator());
@@ -228,11 +232,11 @@ public sealed class HomeWindow : Window
         // Files dropped anywhere outside a tile wait for a tile; their section opens.
         DragEnter += (_, e) => { e.Effects = e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy : DragDropEffects.None; e.Handled = true; };
         DragOver += (_, e) => { e.Effects = e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy : DragDropEffects.None; e.Handled = true; };
-        Drop += (_, e) => { if (e.Data.GetData(DataFormats.FileDrop) is string[] files) SetReady(files); e.Handled = true; };
+        Drop += (_, e) => { if (e.Data.GetData(DataFormats.FileDrop) is string[] files) Received(files); e.Handled = true; };
         KeyDown += (_, e) =>
         {
             if (e.Key == Key.V && Keyboard.Modifiers == ModifierKeys.Control && System.Windows.Clipboard.ContainsFileDropList())
-                SetReady(System.Windows.Clipboard.GetFileDropList().Cast<string>().ToList());
+                Received(System.Windows.Clipboard.GetFileDropList().Cast<string>().ToList());
             if (e.Key == Key.Delete) RemoveSelected();
         };
         Jobs.All.CollectionChanged += OnJobsChanged;
@@ -465,6 +469,22 @@ public sealed class HomeWindow : Window
     }
 
     private void NotForThese() => Hud.Shared.ShowMessage(T("This tool doesn't apply to these files", "هذه الأداة ما تنطبق على هاي الملفات"), Hud.Style.Failure);
+
+    /// <summary>Files dropped, pasted or added: they wait at the top, their section opens, and a pop-up shows right away what
+    /// they can be converted to (with the tools and actions on its other tabs).</summary>
+    private void Received(IReadOnlyList<string> files)
+    {
+        SetReady(files);
+        if (_ready.Count == 0) return;
+        var ready = _ready.ToList();
+        Dispatcher.BeginInvoke(() => FileMenuWindow.Open(ready, WheelMode.Convert), System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+    }
+
+    private void AddFiles()
+    {
+        var dialog = new OpenFileDialog { Multiselect = true, Title = T("Add Files", "إضافة ملفات"), Filter = $"{T("All files", "كل الملفات")}|*.*" };
+        if (dialog.ShowDialog(this) == true) Received(dialog.FileNames);
+    }
 
     private void SetReady(IReadOnlyList<string> files)
     {
