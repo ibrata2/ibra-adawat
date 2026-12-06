@@ -30,6 +30,8 @@ public static class FileKinds
         if (Videos.Contains(ext)) return FileKind.Video;
         if (Audios.Contains(ext)) return FileKind.Audio;
         if (Documents.Contains(ext)) return FileKind.Document;
+        // Code files (Google Apps Script .gs, .js, .py…) are documents too: they convert to PDF and Word.
+        if (Documents.CodeDocs.IsCode(path)) return FileKind.Document;
         if (Archives.Contains(ext)) return FileKind.Archive;
         return FileKind.Other;
     }

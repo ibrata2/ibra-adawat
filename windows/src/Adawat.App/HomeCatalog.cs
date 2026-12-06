@@ -113,6 +113,7 @@ public static class HomeCatalog
             To("pdf", "epub", "EPUB") with { Kinds = [FileKind.Pdf] },
             To("doc", "pdf", "PDF") with { Kinds = [FileKind.Document] }, To("doc", "docx", "Word") with { Kinds = [FileKind.Document] },
             To("sheet", "xlsx", "Excel") with { Kinds = [FileKind.Spreadsheet] }, To("sheet", "pdf", "PDF") with { Id = "sheet.pdf", Kinds = [FileKind.Spreadsheet] },
+            new("doc.other", "Convert Other Files", "تحويل ملفات أخرى", "\uE943") { Direct = Windows.IbraWindows.OtherFiles },
             new("pdf.compress", "Compress", "ضغط PDF", "") { Kinds = [FileKind.Pdf] },
             new("pdf.merge", "Merge PDFs", "دمج PDF", "") { Together = true, MinFiles = 2, Kinds = [FileKind.Pdf] },
             new("pdf.organize", "Organize Pages", "ترتيب الصفحات", "") { Kinds = [FileKind.Pdf] },

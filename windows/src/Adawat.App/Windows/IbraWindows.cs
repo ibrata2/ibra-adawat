@@ -256,4 +256,48 @@ public static class IbraWindows
         window.Loaded += (_, _) => { link.Focus(); link.SelectAll(); };
         window.Present();
     }
+
+    /// <summary>"Convert other files": code and text files (Google Apps Script .gs, .js, .py, .json…) to PDF, Word, HTML or Markdown.</summary>
+    public static void OtherFiles()
+    {
+        var files = new List<string>();
+        var target = Adawat.Core.Documents.DocumentTarget.Pdf;
+        var stack = new StackPanel();
+        stack.Children.Add(UI.Caption(L10n.IsArabic
+            ? "ملفات الكود والنصوص (Google Apps Script ‎.gs، ‎.js، ‎.py، ‎.json، ‎.html…) تتحول لمستند مرتب: أرقام أسطر، ألوان للكود، والتعليقات العربية مضبوطة."
+            : "Code and text files (Google Apps Script .gs, .js, .py, .json, .html…) become a tidy document: line numbers, coloured code and Arabic comments shown right.").Pad(0, 6));
+        var list = UI.Text(L10n.IsArabic ? "ما اخترت ملفات بعد" : "No files chosen yet", 12, color: Theme.Muted, wrap: true);
+        var pick = UI.Button(L10n.IsArabic ? "اختار الملفات…" : "Choose files…", () =>
+        {
+            var dialog = new Microsoft.Win32.OpenFileDialog
+            {
+                Multiselect = true,
+                Title = L10n.IsArabic ? "تحويل ملفات أخرى" : "Convert Other Files",
+                Filter = (L10n.IsArabic ? "ملفات الكود والنصوص" : "Code and text files") + "|*.gs;*.js;*.ts;*.py;*.cs;*.java;*.kt;*.php;*.html;*.htm;*.css;*.json;*.xml;*.yaml;*.yml;*.sql;*.sh;*.ps1;*.bat;*.txt;*.md;*.log;*.ini|" +
+                         (L10n.IsArabic ? "كل الملفات" : "All files") + "|*.*",
+            };
+            if (dialog.ShowDialog() != true) return;
+            files = dialog.FileNames.ToList();
+            list.Text = string.Join("\n", files.Select(Path.GetFileName)) + (L10n.IsArabic ? $"\n({files.Count} ملفات)" : $"\n({files.Count} files)");
+            list.Foreground = Theme.Ink;
+        }, icon: "\uE8E5");
+        pick.HorizontalAlignment = HorizontalAlignment.Left;
+        stack.Children.Add(pick);
+        stack.Children.Add(list.Pad(0, 8));
+        var targets = new List<(Adawat.Core.Documents.DocumentTarget, string)>
+        {
+            (Adawat.Core.Documents.DocumentTarget.Pdf, "PDF"), (Adawat.Core.Documents.DocumentTarget.Docx, "Word (DOCX)"),
+            (Adawat.Core.Documents.DocumentTarget.Html, "HTML"), (Adawat.Core.Documents.DocumentTarget.Md, "Markdown"),
+            (Adawat.Core.Documents.DocumentTarget.Txt, "TXT"),
+        };
+        stack.Children.Add(UI.Row(L10n.IsArabic ? "حوّلها إلى" : "Convert to", UI.Picker(targets, target, v => target = v), 40));
+        var window = Frame("Convert Other Files", stack, "Start", () =>
+        {
+            if (files.Count == 0) return;
+            var chosen = target;
+            foreach (var file in files)
+                Runner.Run(L10n.IsArabic ? "تحويل ملفات أخرى" : "Convert Other Files", [file], (f, c) => Adawat.Core.Documents.DocumentOps.Convert(f, chosen, c));
+        }, 460);
+        window.Present();
+    }
 }

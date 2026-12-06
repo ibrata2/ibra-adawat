@@ -44,10 +44,24 @@ public static class DocumentOps
             context.Progress((double)index / files.Count);
             var file = files[index];
             var output = Output.PathFor(file, target.Ext());
+            if (CodeDocs.IsCode(file) && await WriteCode(file, target, output)) { outputs.Add(output); continue; }
             await Write(await Load(file), target, output);
             outputs.Add(output);
         }
         return outputs;
+    }
+
+    /// <summary>Code files (.gs, .js, .py…) keep their layout and colours in PDF, Word, HTML and Markdown.</summary>
+    private static async Task<bool> WriteCode(string file, DocumentTarget target, string output)
+    {
+        switch (target)
+        {
+            case DocumentTarget.Pdf: await PdfPrinter.Print(CodeDocs.Html(file, forPrint: true), output); return true;
+            case DocumentTarget.Docx: await Task.Run(() => CodeDocs.Docx(file, output)); return true;
+            case DocumentTarget.Html: await File.WriteAllTextAsync(output, CodeDocs.Html(file, forPrint: false), new UTF8Encoding(false)); return true;
+            case DocumentTarget.Md: await File.WriteAllTextAsync(output, CodeDocs.Markdown(file), new UTF8Encoding(false)); return true;
+            default: return false;
+        }
     }
 
     public static async Task Write(Doc doc, DocumentTarget target, string output)
