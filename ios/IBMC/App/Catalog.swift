@@ -13,6 +13,8 @@ struct Tool: Identifiable {
     var minFiles = 1
     /// All files go into one result (merge, PDF from pictures); otherwise each file gets its own.
     var together = false
+    /// Asks for a number of seconds before running (cutting a video into parts); the answer arrives as `report.seconds`.
+    var asksSeconds = false
     let run: @Sendable ([URL], Report) async throws -> [URL]
 
     var title: String { L.t(english, arabic) }
@@ -56,6 +58,14 @@ enum Catalog {
                 try await each(f, r) { try await MediaOps.shrink($0, maxSide: 1280, videoBitrate: 2_500_000, tag: "720p", progress: $1) } },
             Tool(id: "v.whatsapp", english: "WhatsApp Size", arabic: "حجم واتساب", symbol: "message", kinds: [.video]) { f, r in
                 try await each(f, r) { try await MediaOps.shrink($0, maxSide: 960, videoBitrate: 1_200_000, tag: "whatsapp", progress: $1) } },
+            Tool(id: "v.split", english: "Cut into Parts", arabic: "تقطيع الفيديو", symbol: "scissors", kinds: [.video], asksSeconds: true) { f, r in
+                var all: [URL] = []
+                for (index, file) in f.enumerated() {
+                    r.status(L.t("Cutting \(index + 1) of \(f.count)", "جاري التقطيع \(index + 1) من \(f.count)"))
+                    let base = Double(index) / Double(f.count)
+                    all += try await MediaOps.split(file, every: r.seconds) { r.progress(base + $0 / Double(f.count)) }
+                }
+                return all },
             Tool(id: "v.mute", english: "Mute", arabic: "كتم الصوت", symbol: "speaker.slash", kinds: [.video]) { f, r in
                 try await each(f, r) { try await MediaOps.mute($0, progress: $1) } },
             Tool(id: "v.speech.ar", english: "Speech to Text (Arabic)", arabic: "الكلام إلى نص (عربي)", symbol: "captions.bubble", kinds: [.video]) { f, r in

@@ -212,4 +212,31 @@ enum MediaOps {
         }
         return output
     }
+
+    /// Cuts a video into parts of `every` seconds, the last part holding what is left (a tail under a second joins the
+    /// part before it). Same picture and sound, no re-encoding when the format allows, so it is quick and loses nothing.
+    static func split(_ url: URL, every: Double, progress: @escaping @Sendable (Double) -> Void) async throws -> [URL] {
+        guard every >= 1 else { throw OpError("Type a number of seconds", "اكتب عدد الثواني") }
+        let asset = AVURLAsset(url: url)
+        let total = try await asset.load(.duration).seconds
+        guard total > 0 else { throw OpError("This file has no length", "هذا الملف ما بيه مدة") }
+        var starts: [Double] = []
+        var t = 0.0
+        while t < total { starts.append(t); t += every }
+        if starts.count > 1, total - starts[starts.count - 1] < 1 { starts.removeLast() }
+        guard starts.count > 1 else { throw OpError("The video is shorter than one part", "الفيديو أقصر من مقطع واحد") }
+        let passthrough = await AVAssetExportSession.compatibility(ofExportPreset: AVAssetExportPresetPassthrough, with: asset, outputFileType: .mp4)
+        let width = String(starts.count).count
+        var outputs: [URL] = []
+        for (index, start) in starts.enumerated() {
+            let end = index + 1 < starts.count ? starts[index + 1] : total
+            let number = String(repeating: "0", count: width - String(index + 1).count) + String(index + 1)
+            let output = Outputs.path(for: url, ext: "mp4", suffix: L.t("part \(number)", "مقطع \(number)"))
+            let cut = try session(asset, passthrough ? AVAssetExportPresetPassthrough : AVAssetExportPresetHighestQuality)
+            cut.timeRange = CMTimeRange(start: CMTime(seconds: start, preferredTimescale: 600), end: CMTime(seconds: end, preferredTimescale: 600))
+            let base = Double(index) / Double(starts.count)
+            outputs.append(try await export(cut, to: output, type: .mp4, metadata: nil) { progress(base + $0 / Double(starts.count)) })
+        }
+        return outputs
+    }
 }

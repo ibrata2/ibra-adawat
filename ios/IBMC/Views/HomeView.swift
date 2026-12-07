@@ -23,6 +23,8 @@ struct HomeView: View {
     @State private var showSettings = false
     @State private var loading = false
     @State private var alert: String?
+    @State private var asking: (tool: Tool, files: [URL])?
+    @State private var secondsText = "30"
 
     private var style: Style { Style(rawValue: styleId) ?? .glassRedWhite }
     private var section: ToolSection { Catalog.sections.first { $0.kind == store.section } ?? Catalog.sections[0] }
@@ -66,6 +68,21 @@ struct HomeView: View {
             if UserDefaults.standard.bool(forKey: "qa.settings") { showSettings = true }
         }
         .alert(alert ?? "", isPresented: Binding(get: { alert != nil }, set: { if !$0 { alert = nil } })) { Button("OK") { alert = nil } }
+        .alert(L.t("Length of each part", "طول كل مقطع"), isPresented: Binding(get: { asking != nil }, set: { if !$0 { asking = nil } })) {
+            TextField(L.t("Seconds", "عدد الثواني"), text: $secondsText).keyboardType(.numberPad)
+            Button(L.t("Start", "ابدأ")) {
+                let digits = secondsText.filter(\.isNumber)
+                if let pending = asking, let value = Double(digits), value >= 1 {
+                    store.run(pending.tool, on: pending.files, seconds: value)
+                } else {
+                    alert = L.t("Type a number of seconds, like 10 or 30.", "اكتب عدد ثواني، مثلاً 10 أو 30.")
+                }
+                asking = nil
+            }
+            Button(L.t("Cancel", "إلغاء"), role: .cancel) { asking = nil }
+        } message: {
+            Text(L.t("Every part is this long; the last part is whatever is left.", "كل مقطع بهذا الطول، والمقطع الأخير ياخذ الباقي."))
+        }
     }
 
     // MARK: Parts
@@ -190,6 +207,7 @@ struct HomeView: View {
             alert = L.t("This tool needs at least \(tool.minFiles) files.", "هاي الأداة تحتاج \(tool.minFiles) ملفات على الأقل.")
             return
         }
+        if tool.asksSeconds { asking = (tool, files); return }
         store.run(tool, on: files)
     }
 

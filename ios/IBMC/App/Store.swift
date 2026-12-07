@@ -93,7 +93,9 @@ final class Job: ObservableObject, Identifiable {
 final class Report: @unchecked Sendable {
     private let job: Job
     var finish: String?
-    init(job: Job) { self.job = job }
+    /// What the person typed for a tool that asks for seconds.
+    var seconds: Double = 0
+    init(job: Job, seconds: Double = 0) { self.job = job; self.seconds = seconds }
     func progress(_ value: Double) { Task { @MainActor in self.job.progress = min(max(value, 0), 1) } }
     func status(_ text: String) { Task { @MainActor in self.job.message = text } }
 }
@@ -117,10 +119,10 @@ final class Store: ObservableObject {
         if let first = urls.first, [.video, .audio, .image, .pdf].contains(first.kind) { section = first.kind }
     }
 
-    func run(_ tool: Tool, on files: [URL]) {
-        let job = Job(title: tool.title, files: files)
+    func run(_ tool: Tool, on files: [URL], seconds: Double = 0) {
+        let job = Job(title: seconds > 0 ? "\(tool.title) · \(L.t("\(Int(seconds)) s", "\(Int(seconds)) ثانية"))" : tool.title, files: files)
         jobs.insert(job, at: 0)
-        let report = Report(job: job)
+        let report = Report(job: job, seconds: seconds)
         Task.detached(priority: .userInitiated) {
             do {
                 let outputs = try await tool.run(files, report)
