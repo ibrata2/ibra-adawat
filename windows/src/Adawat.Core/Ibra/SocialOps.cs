@@ -289,7 +289,7 @@ public static class SocialOps
 
     public static async Task<IReadOnlyList<string>> StorySplit(IReadOnlyList<string> files, int seconds, OperationContext context)
     {
-        seconds = Math.Clamp(seconds, 5, 600);
+        seconds = Math.Clamp(seconds, 1, 3600);
         var outputs = new List<string>();
         for (var index = 0; index < files.Count; index++)
         {
@@ -308,7 +308,7 @@ public static class SocialOps
             // Give the parts friendly names: "name story 1.mp4", "name story 2.mp4"…
             for (var part = 0; part < made.Count; part++)
             {
-                var target = Output.Unique(Path.Combine(folder, $"{stem} story {part + 1}.mp4"));
+                var target = Output.Unique(Path.Combine(folder, $"{stem} part {(part + 1).ToString().PadLeft(made.Count.ToString().Length, '0')}.mp4"));
                 File.Move(made[part], target);
                 outputs.Add(target);
             }

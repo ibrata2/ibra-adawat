@@ -43,7 +43,7 @@ public static class HomeCatalog
             new("video.crop", "Crop", "قص الصورة", ""),
             new("video.join", "Join", "دمج فيديوهات", "") { Together = true, MinFiles = 2 },
             new("video.split", "Split", "تقسيم", ""),
-            new("ibra.stories", "Cut into Stories", "تقطيع للستوري", ""),
+            new("ibra.stories", "Cut into Parts", "تقطيع الفيديو", ""),
             new("video.speed", "Speed", "تغيير السرعة", ""),
             new("video.rotate", "Rotate", "تدوير", ""),
             new("video.frames", "Save Frames", "حفظ لقطات", ""),

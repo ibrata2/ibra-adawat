@@ -688,5 +688,10 @@
  "Songs up to 12 minutes long can be analysed": "يتحلل بس الأغاني اللي طولها 12 دقيقة أو أقل",
  "The note reader is missing. Reinstall IBMC.": "قارئ النوتات ناقص. نزّل IBMC من جديد.",
  "The note reader gave no result": "قارئ النوتات ما رجع نتيجة",
- "Convert Other Files": "تحويل ملفات أخرى"
+ "Convert Other Files": "تحويل ملفات أخرى",
+ "Cut into Parts": "تقطيع الفيديو",
+ "Quick pick": "اختيار سريع",
+ "seconds": "ثانية",
+ "Every part is this long; the last part is whatever is left.": "كل مقطع بهذا الطول، والمقطع الأخير ياخذ الباقي.",
+ "Parts": "مقاطع"
 }

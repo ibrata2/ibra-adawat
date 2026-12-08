@@ -190,16 +190,26 @@ public static class IbraWindows
     public static Window? Stories(IReadOnlyList<string> files)
     {
         var s = Settings.Current;
-        var seconds = s.StorySeconds is 15 or 30 or 60 or 90 ? s.StorySeconds : 60;
+        var seconds = Math.Clamp(s.StorySeconds, 1, 3600);
         var stack = new StackPanel();
         stack.Children.Add(FileLine(files));
-        stack.Children.Add(UI.Row("Each part", UI.Segmented([(15, "15 s"), (30, "30 s"), (60, "60 s"), (90, "90 s")], seconds, v => seconds = v), 36));
-        return Frame("Cut into Stories", stack, "Cut", () =>
+        // Any length: type it, or pick a common one. The last part is whatever is left.
+        var typed = new TextBox { Text = seconds.ToString(), Width = 90, FontSize = 14, Padding = new Thickness(6, 4, 6, 4), FlowDirection = FlowDirection.LeftToRight, HorizontalContentAlignment = HorizontalAlignment.Center };
+        typed.PreviewTextInput += (_, e) => e.Handled = !e.Text.All(char.IsDigit);
+        var typedRow = new StackPanel { Orientation = Orientation.Horizontal };
+        typedRow.Children.Add(typed);
+        typedRow.Children.Add(new TextBlock { Text = L10n.T("seconds"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 8, 0), Foreground = Theme.Ink, FontFamily = Theme.Font });
+        stack.Children.Add(UI.Row("Each part", typedRow, 36));
+        stack.Children.Add(UI.Row("Quick pick", UI.Segmented([(10, "10 s"), (15, "15 s"), (30, "30 s"), (60, "60 s"), (90, "90 s")], seconds, v => typed.Text = v.ToString()), 36));
+        var note = UI.Text("Every part is this long; the last part is whatever is left.", 11.5, color: Theme.Muted, wrap: true);
+        note.Margin = new Thickness(0, 6, 0, 0);
+        stack.Children.Add(note);
+        return Frame("Cut into Parts", stack, "Cut", () =>
         {
-            s.StorySeconds = seconds;
+            if (!int.TryParse(typed.Text, out var length) || length < 1) length = 30;
+            s.StorySeconds = length;
             s.Save();
-            var length = seconds;
-            Runner.Run("Cut into Stories", files, (f, c) => SocialOps.StorySplit(f, length, c));
+            Runner.Run("Cut into Parts", files, (f, c) => SocialOps.StorySplit(f, length, c));
         });
     }
 

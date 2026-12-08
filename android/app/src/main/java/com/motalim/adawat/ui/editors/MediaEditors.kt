@@ -14,6 +14,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -120,6 +125,7 @@ fun SplitEditor(files: List<File>, onRun: (Map<String, String>) -> Unit, onBack:
     val points = remember { mutableStateListOf<Long>() }
     val removed = remember { mutableStateListOf<Int>() }
     var join by remember { mutableStateOf(false) }
+    var every by remember { mutableStateOf("30") }
     val bounds = listOf(0L) + points.sorted() + player.durationUs
     EditorFrame("Split Video", if (join) "Save Edited Video" else "Save Clips", enabled = points.isNotEmpty() && removed.size < bounds.size - 1,
                 onAction = { onRun(mapOf("points" to points.sorted().joinToString(","), "removed" to removed.joinToString(","), "join" to join.toString())) },
@@ -133,6 +139,23 @@ fun SplitEditor(files: List<File>, onRun: (Map<String, String>) -> Unit, onBack:
                     val at = player.position
                     if (at > 100_000 && at < player.durationUs - 100_000 && points.none { kotlin.math.abs(it - at) < 200_000 }) { points += at; removed.clear() }
                 }) { Text(L10n.t("Split Here"), color = EditorText) }
+            }
+            // Or cut every N seconds, typed: the last clip is whatever is left (a tail under a second joins the clip before).
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 6.dp)) {
+                Text(L10n.t("Every"), color = EditorText, style = MaterialTheme.typography.bodyMedium)
+                OutlinedTextField(every, { value -> every = value.filter { it.isDigit() }.take(5) }, singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    colors = OutlinedTextFieldDefaults.colors(focusedTextColor = EditorText, unfocusedTextColor = EditorText),
+                    modifier = Modifier.padding(horizontal = 8.dp).width(96.dp))
+                Text(L10n.t("seconds"), color = EditorText, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                OutlinedButton(onClick = {
+                    val step = (every.toLongOrNull() ?: 0L) * 1_000_000L
+                    if (step >= 1_000_000L && player.durationUs > step) {
+                        points.clear(); removed.clear()
+                        var at = step
+                        while (at < player.durationUs - 1_000_000L) { points += at; at += step }
+                    }
+                }) { Text(L10n.t("Cut"), color = EditorText) }
             }
             Timeline(file, player, onTap = null) { toX ->
                 for (i in 0 until bounds.size - 1) {

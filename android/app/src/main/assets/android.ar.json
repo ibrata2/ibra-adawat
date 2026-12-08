@@ -151,5 +151,8 @@
  "The MP3 encoder could not start.": "تعذّر تشغيل مُرمّز MP3.",
  "The MP3 encoder failed.": "فشل مُرمّز MP3.",
  "This action needs the app.": "يحتاج هذا الإجراء إلى التطبيق.",
- "Type the text": "اكتب النص"
+ "Type the text": "اكتب النص",
+  "Every": "كل",
+  "seconds": "ثانية",
+  "Cut": "قطّع"
 }

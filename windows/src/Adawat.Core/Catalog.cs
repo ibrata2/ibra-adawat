@@ -210,7 +210,7 @@ public static class Catalog
             ops.Add(Tool("ibra.watermark", "Watermark", null, Icons.Stamp, SocialOps.WatermarkQuick, "watermark"));
             ops.Add(Tool("ibra.social", "Social Size", "Size", Icons.Resize, SocialOps.ResizeQuick, "social"));
             ops.Add(Tool("ibra.whatsapp", "WhatsApp Size", "WhatsApp", Icons.Chat, SocialOps.WhatsApp));
-            ops.Add(Tool("ibra.stories", "Cut into Stories", "Stories", Icons.Story, SocialOps.StorySplitQuick, "stories"));
+            ops.Add(Tool("ibra.stories", "Cut into Parts", "Parts", Icons.Story, SocialOps.StorySplitQuick, "stories"));
             ops.Add(Tool("ibra.sticker", "WhatsApp Sticker", "Sticker", Icons.Sticker, SocialOps.Sticker));
             ops.Add(Tool("ibra.vocals", "Separate the Singer's Voice", "Vocals", Icons.Vocals, VocalSeparation.Vocals));
             ops.Add(Tool("ibra.karaoke", "Music Without Vocals", "Karaoke", Icons.Karaoke, VocalSeparation.Music));
