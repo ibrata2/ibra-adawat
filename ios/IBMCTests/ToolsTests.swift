@@ -25,7 +25,7 @@ final class ToolsTests: XCTestCase {
 
     private func run(_ tool: Tool, _ urls: [URL], seconds: Double) async throws -> ([URL], String?) {
         let job = await Job(title: tool.title, files: urls)
-        let report = Report(job: job)
+        let report = Report(job: job, seconds: tool.asksSeconds ? 3 : 0)
         let once = Once()
         let outputs: [URL] = try await withCheckedThrowingContinuation { continuation in
             let work = Task {

@@ -8,7 +8,8 @@ struct PickedMovie: Transferable {
     static var transferRepresentation: some TransferRepresentation {
         FileRepresentation(contentType: .movie) { SentTransferredFile($0.url) } importing: { received in
             let target = Outputs.inbox.appendingPathComponent(String(UUID().uuidString.prefix(6)) + "-" + received.file.lastPathComponent)
-            try FileManager.default.copyItem(at: received.file, to: target)
+            // The received file is ours to keep until this returns: moving is instant, copying a big video is not.
+            do { try FileManager.default.moveItem(at: received.file, to: target) } catch { try FileManager.default.copyItem(at: received.file, to: target) }
             return PickedMovie(url: target)
         }
     }
@@ -144,7 +145,8 @@ struct HomeView: View {
                 }
             }
             HStack(spacing: 10) {
-                PhotosPicker(selection: $photoItems, matching: .any(of: [.images, .videos])) {
+                // .current: hand over the video as it is; the default re-encodes HEVC videos first, which takes minutes with no sign of progress.
+                PhotosPicker(selection: $photoItems, matching: .any(of: [.images, .videos]), preferredItemEncoding: .current) {
                     Label(L.t("Photos", "الصور"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
@@ -216,18 +218,27 @@ struct HomeView: View {
         loading = true
         Task {
             var urls: [URL] = []
+            var failed = 0
             for item in items {
-                if item.supportedContentTypes.contains(where: { $0.conforms(to: .movie) }), let movie = try? await item.loadTransferable(type: PickedMovie.self) {
-                    urls.append(movie.url)
+                let isMovie = item.supportedContentTypes.contains { $0.conforms(to: .movie) || $0.conforms(to: .video) }
+                if isMovie {
+                    // A file, never the whole video in memory.
+                    if let movie = try? await item.loadTransferable(type: PickedMovie.self) { urls.append(movie.url) } else { failed += 1 }
                 } else if let data = try? await item.loadTransferable(type: Data.self) {
                     let ext = item.supportedContentTypes.first?.preferredFilenameExtension ?? "jpg"
                     let url = Outputs.inbox.appendingPathComponent(String(UUID().uuidString.prefix(6)) + "-photo.\(ext)")
-                    if (try? data.write(to: url)) != nil { urls.append(url) }
+                    if (try? data.write(to: url)) != nil { urls.append(url) } else { failed += 1 }
+                } else {
+                    failed += 1
                 }
             }
             store.add(urls)
             photoItems = []
             loading = false
+            if failed > 0 {
+                alert = L.t("\(failed) item(s) could not be brought in from Photos. If they are in iCloud, open them once in Photos, or pick them from Files.",
+                            "\(failed) ملف ما انضاف من الصور. إذا جانت بـ iCloud افتحها مرة بتطبيق الصور، أو اختارها من «الملفات».")
+            }
         }
     }
 
