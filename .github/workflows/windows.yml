@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+# One build at a time: two pushes close together must not publish two releases where the older one ends up "latest".
+concurrency:
+  group: build-release
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: windows-latest
