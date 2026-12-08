@@ -1,0 +1,200 @@
+12-08 18:40:13.514  4456  4530 I IBMC-QA : | art.webp | image.gif | OK | 2.7 |  art.gif (200 KB) |
+12-08 18:40:13.561  4456  4530 I IBMC-QA : | art.webp | image.bmp | OK | 0.0 |  art.bmp (3072 KB) |
+12-08 18:40:13.606  4456  4530 I IBMC-QA : | art.webp | image.ico | OK | 0.0 |  art.ico (108 KB) |
+12-08 18:40:13.669  4456  4530 I IBMC-QA : | art.webp | image.pdf | OK | 0.1 |  art.pdf (695 KB) |
+12-08 18:40:13.726  4456  4530 I IBMC-QA : | art.webp | image.compress | OK | 0.1 | Compressed 1 image · 9% smaller art compressed.webp (34 KB) |
+12-08 18:40:13.729  4456  4530 I IBMC-QA : | art.webp | image.metadata | OK | 0.0 |  art clean.webp (38 KB) |
+12-08 18:40:13.795  4456  4530 I IBMC-QA : | art.webp | image.edit | OK | 0.1 |  art edited.webp (56 KB) |
+12-08 18:40:13.859  4456  4530 I IBMC-QA : | art.webp | image.annotate | OK | 0.1 |  art annotated.webp (56 KB) |
+12-08 18:40:13.988  4456  4530 I IBMC-QA : | art.webp | image.frame | OK | 0.1 |  art framed.webp (63 KB) |
+12-08 18:40:14.051  4456  4530 I IBMC-QA : | art.webp | image.crop | OK | 0.1 |  art cropped.webp (54 KB) |
+12-08 18:40:14.118  4456  4530 I IBMC-QA : | art.webp | image.redact | OK | 0.1 |  art redacted.webp (56 KB) |
+12-08 18:40:14.196  4456  4530 I IBMC-QA : | art.webp | image.rotate | OK | 0.1 |  art rotated.webp (77 KB) |
+12-08 18:40:14.326  4456  4530 I IBMC-QA : | art.webp | image.ocr | FAIL | 0.1 | AdawatException: No text found |
+12-08 18:40:14.598  4456  4530 I IBMC-QA : | art.webp | image.qr | FAIL | 0.3 | AdawatException: No QR codes found |
+12-08 18:40:15.980  4456  4530 I IBMC-QA : | doc.pdf | pdf.docx | OK | 1.4 |  doc.docx (3 KB) |
+12-08 18:40:16.348  4456  4530 I IBMC-QA : | doc.pdf | pdf.pptx | OK | 0.4 |  doc.pptx (41 KB) |
+12-08 18:40:16.852  4456  4530 I IBMC-QA : | doc.pdf | pdf.epub | OK | 0.5 |  doc.epub (2 KB) |
+12-08 18:40:17.346  4456  4530 I IBMC-QA : | doc.pdf | pdf.md | OK | 0.5 |  doc.md (0 KB) |
+12-08 18:40:18.124  4456  4530 I IBMC-QA : | doc.pdf | pdf.png | OK | 0.8 |  doc pages (4 KB) |
+12-08 18:40:18.297  4456  4530 I IBMC-QA : | doc.pdf | pdf.jpg | OK | 0.2 |  doc pages (4 KB) |
+12-08 18:40:19.097  4456  4530 I IBMC-QA : | doc.pdf | pdf.txt | OK | 0.8 |  doc.txt (0 KB) |
+12-08 18:40:19.115  4456  4530 I IBMC-QA : | doc.pdf | pdf.xlsx | OK | 0.0 |  doc.xlsx (2 KB) |
+12-08 18:40:19.131  4456  4530 I IBMC-QA : | doc.pdf | pdf.compress | FAIL | 0.0 | AdawatException: These PDFs are already as small as they get |
+12-08 18:40:19.144  4456  4530 I IBMC-QA : | doc.pdf | pdf.metadata | OK | 0.0 | Metadata removed from 1 PDF doc clean.pdf (0 KB) |
+12-08 18:40:19.146  4456  4530 I IBMC-QA : | doc.pdf | pdf.organize | FAIL | 0.0 | AdawatException: No pages left |
+12-08 18:40:19.172  4456  4530 I IBMC-QA : | doc.pdf | pdf.split | OK | 0.0 |  doc pages (4 KB) |
+12-08 18:40:19.670  4456  4530 I IBMC-QA : | doc.pdf | pdf.ocr | OK | 0.5 | Text copied to clipboard doc.txt (0 KB) |
+12-08 18:40:19.872  4456  4530 I IBMC-QA : | notes.md | doc.pdf | OK | 0.2 |  notes.pdf (22 KB) |
+12-08 18:40:19.899  4456  4530 I IBMC-QA : | notes.md | doc.docx | OK | 0.0 |  notes.docx (3 KB) |
+12-08 18:40:19.954  4456  4530 I IBMC-QA : | notes.md | doc.epub | OK | 0.1 |  notes.epub (2 KB) |
+12-08 18:40:19.968  4456  4530 I IBMC-QA : | notes.md | doc.txt | OK | 0.0 |  notes.txt (0 KB) |
+12-08 18:40:19.985  4456  4530 I IBMC-QA : | notes.md | doc.rtf | OK | 0.0 |  notes.rtf (0 KB) |
+12-08 18:40:20.003  4456  4530 I IBMC-QA : | notes.md | doc.html | OK | 0.0 |  notes.html (1 KB) |
+12-08 18:40:20.021  4456  4530 I IBMC-QA : | notes.md | doc.odt | OK | 0.0 |  notes.odt (1 KB) |
+12-08 18:40:20.217  4456  4530 I IBMC-QA : | notes.md | text.qr | OK | 0.2 |  notes QR.png (8 KB) |
+12-08 18:40:20.224  4456  4530 I IBMC-QA : | table.csv | sheet.xlsx | OK | 0.0 |  table.xlsx (2 KB) |
+12-08 18:40:20.227  4456  4530 I IBMC-QA : | table.csv | sheet.ods | OK | 0.0 |  table.ods (0 KB) |
+12-08 18:40:20.230  4456  4530 I IBMC-QA : | table.csv | sheet.tsv | OK | 0.0 |  table.tsv (0 KB) |
+12-08 18:40:20.239  4456  4530 I IBMC-QA : | table.csv | sheet.pdf | OK | 0.0 |  table.pdf (11 KB) |
+12-08 18:40:20.242  4456  4530 I IBMC-QA : | table.csv | sheet.html | OK | 0.0 |  table.html (1 KB) |
+12-08 18:40:20.272  4456  4530 I IBMC-QA : | text.txt | doc.pdf | OK | 0.0 |  text.pdf (77 KB) |
+12-08 18:40:20.277  4456  4530 I IBMC-QA : | text.txt | doc.docx | OK | 0.0 |  text.docx (3 KB) |
+12-08 18:40:20.290  4456  4530 I IBMC-QA : | text.txt | doc.epub | OK | 0.0 |  text.epub (2 KB) |
+12-08 18:40:20.292  4456  4530 I IBMC-QA : | text.txt | doc.md | OK | 0.0 |  text.md (0 KB) |
+12-08 18:40:20.294  4456  4530 I IBMC-QA : | text.txt | doc.rtf | OK | 0.0 |  text.rtf (0 KB) |
+12-08 18:40:20.302  4456  4530 I IBMC-QA : | text.txt | doc.html | OK | 0.0 |  text.html (0 KB) |
+12-08 18:40:20.305  4456  4530 I IBMC-QA : | text.txt | doc.odt | OK | 0.0 |  text.odt (0 KB) |
+12-08 18:40:20.410  4456  4530 I IBMC-QA : | text.txt | text.qr | OK | 0.1 |  text QR.png (7 KB) |
+12-08 18:40:20.427  4456  4530 I IBMC-QA : | bundle.zip | archive.to-tar | OK | 0.0 |  bundle.tar (3 KB) |
+12-08 18:40:20.435  4456  4530 I IBMC-QA : | bundle.zip | archive.to-tgz | OK | 0.0 |  bundle.tar.gz (0 KB) |
+12-08 18:40:20.437  4456  4530 I IBMC-QA : | bundle.zip | archive.extract | OK | 0.0 |  bundle (4 KB) |
+12-08 18:40:20.693  4456  4530 I IBMC-QA : | clip.mp4 + clip2.mp4 | media.mp4 | OK | 0.3 |  clip.mp4 (1939 KB), clip2.mp4 (47 KB) |
+12-08 18:40:22.822  4456  4466 I om.ibrata2.ibmc: Background concurrent copying GC freed 17645(1760KB) AllocSpace objects, 8(4268KB) LOS objects, 49% free, 13MB/27MB, paused 135us,16us total 395.159ms
+12-08 18:40:37.909  4456  4530 I IBMC-QA : | clip.mp4 + clip2.mp4 | media.webm | OK | 17.2 |  clip.webm (3105 KB), clip2.webm (107 KB) |
+12-08 18:41:03.159  4456  4530 I IBMC-QA : | clip.mp4 + clip2.mp4 | media.gif | OK | 25.2 |  clip.gif (3797 KB), clip2.gif (379 KB) |
+12-08 18:41:03.730  4456  4530 I IBMC-QA : | clip.mp4 + clip2.mp4 | media.mp3 | OK | 0.6 |  clip.mp3 (132 KB), clip2.mp3 (22 KB) |
+12-08 18:41:03.887  4456  4530 I IBMC-QA : | clip.mp4 + clip2.mp4 | media.m4a | OK | 0.2 |  clip.m4a (158 KB), clip2.m4a (37 KB) |
+12-08 18:41:18.087  4456  4530 I IBMC-QA : | clip.mp4 + clip2.mp4 | video.compress | OK | 14.2 | Compressed 2 videos · already as small as it gets clip compressed.mp4 (3120 KB), clip2 compressed.mp4 (475 KB) |
+12-08 18:41:18.294  4456  4530 I IBMC-QA : | clip.mp4 + clip2.mp4 | video.metadata | OK | 0.2 | Metadata removed from 2 files clip clean.mp4 (1939 KB), clip2 clean.mp4 (47 KB) |
+12-08 18:41:33.002  4456  4530 I IBMC-QA : | clip.mp4 + clip2.mp4 | video.join | OK | 14.7 | Joined 2 videos clip joined.mp4 (5513 KB) |
+12-08 18:41:33.230  4456  4530 I IBMC-QA : | clip.mp4 + clip2.mp4 | video.rotate | OK | 0.2 |  clip rotated.mp4 (1939 KB), clip2 rotated.mp4 (47 KB) |
+12-08 18:41:33.349  4456  4530 I IBMC-QA : | clip.mp4 + clip2.mp4 | video.mute | OK | 0.1 |  clip muted.mp4 (1781 KB), clip2 muted.mp4 (9 KB) |
+12-08 18:41:35.218  4456  4530 I IBMC-QA : | clip.mp4 + clip2.mp4 | video.normalize | OK | 1.9 |  clip normalized.mp4 (2322 KB), clip2 normalized.mp4 (461 KB) |
+12-08 18:41:56.462  4456  4530 I IBMC-QA : | clip.mp4 + clip2.mp4 | ibra.vocals | OK | 21.2 | Separated the voice from 2 files clip vocals.m4a (316 KB), clip2 vocals.m4a (128 KB) |
+12-08 18:42:03.352  4456  4466 I om.ibrata2.ibmc: Background young concurrent copying GC freed 22(31KB) AllocSpace objects, 0(0B) LOS objects, 0% free, 75MB/75MB, paused 5.694ms,144us total 50.258ms
+12-08 18:42:10.102  4456  4466 I om.ibrata2.ibmc: Background concurrent copying GC freed 31(47KB) AllocSpace objects, 6(384KB) LOS objects, 22% free, 80MB/104MB, paused 5.518ms,15us total 57.236ms
+12-08 18:42:17.198  4456  4530 I IBMC-QA : | clip.mp4 + clip2.mp4 | ibra.karaoke | OK | 20.7 | Removed the voice from 2 files clip music.m4a (316 KB), clip2 music.m4a (128 KB) |
+12-08 18:42:18.215  4456  4530 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.docx | OK | 1.0 |  doc.docx (3 KB), doc2.docx (3 KB) |
+12-08 18:42:18.750  4456  4530 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.pptx | OK | 0.5 |  doc.pptx (41 KB), doc2.pptx (15 KB) |
+12-08 18:42:19.487  4456  4530 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.epub | OK | 0.7 |  doc.epub (2 KB), doc2.epub (2 KB) |
+12-08 18:42:20.207  4456  4530 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.md | OK | 0.7 |  doc.md (0 KB), doc2.md (0 KB) |
+12-08 18:42:21.365  4456  4530 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.png | OK | 1.2 |  doc pages (4 KB), doc2.png (56 KB) |
+12-08 18:42:21.631  4456  4530 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.jpg | OK | 0.3 |  doc pages (4 KB), doc2.jpg (63 KB) |
+12-08 18:42:22.370  4456  4530 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.txt | OK | 0.7 |  doc.txt (0 KB), doc2.txt (0 KB) |
+12-08 18:42:22.393  4456  4530 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.xlsx | OK | 0.0 |  doc.xlsx (2 KB), doc2.xlsx (2 KB) |
+12-08 18:42:22.414  4456  4530 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.compress | FAIL | 0.0 | AdawatException: These PDFs are already as small as they get |
+12-08 18:42:22.436  4456  4530 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.metadata | OK | 0.0 | Metadata removed from 2 PDFs doc clean.pdf (0 KB), doc2 clean.pdf (0 KB) |
+12-08 18:42:22.469  4456  4530 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.merge | OK | 0.0 | Merged 2 PDFs · 3 pages doc merged.pdf (1 KB) |
+12-08 18:42:22.492  4456  4530 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.split | FAIL | 0.0 | AdawatException: doc2.pdf has no pages |
+12-08 18:42:23.223  4456  4530 I IBMC-QA : | doc.pdf + doc2.pdf | pdf.ocr | OK | 0.7 | Text copied to clipboard doc.txt (0 KB), doc2.txt (0 KB) |
+12-08 18:42:23.427  4456  4530 I IBMC-QA : | photo.jpg + person.png | image.png | OK | 0.2 |  photo.png (326 KB), person.png (3 KB) |
+12-08 18:42:23.474  4456  4530 I IBMC-QA : | photo.jpg + person.png | image.jpg | OK | 0.0 |  photo.jpg (95 KB), person.jpg (8 KB) |
+12-08 18:42:24.806  4456  4530 I IBMC-QA : | photo.jpg + person.png | image.heic | OK | 1.3 |  photo.heic (106 KB), person.heic (1 KB) |
+12-08 18:42:25.031  4456  4530 I IBMC-QA : | photo.jpg + person.png | image.webp | OK | 0.2 |  photo.webp (58 KB), person.webp (2 KB) |
+12-08 18:42:25.244  4456  4530 I IBMC-QA : | photo.jpg + person.png | image.tiff | OK | 0.2 |  photo.tiff (6662 KB), person.tiff (2500 KB) |
+12-08 18:42:26.192  4456  4466 I om.ibrata2.ibmc: Background concurrent copying GC freed 709957(12MB) AllocSpace objects, 3(13MB) LOS objects, 49% free, 21MB/43MB, paused 3.407ms,13us total 170.852ms
+12-08 18:42:29.669  4456  4530 I IBMC-QA : | photo.jpg + person.png | image.gif | OK | 4.4 |  photo.gif (92 KB), person.gif (3 KB) |
+12-08 18:42:29.798  4456  4530 I IBMC-QA : | photo.jpg + person.png | image.bmp | OK | 0.1 |  photo.bmp (6662 KB), person.bmp (2500 KB) |
+12-08 18:42:29.829  4456  4530 I IBMC-QA : | photo.jpg + person.png | image.ico | OK | 0.0 |  photo.ico (21 KB), person.ico (2 KB) |
+12-08 18:42:29.912  4456  4530 I IBMC-QA : | photo.jpg + person.png | image.pdf | OK | 0.1 |  Images.pdf (391 KB) |
+12-08 18:42:29.945  4456  4530 I IBMC-QA : | photo.jpg + person.png | image.compress | OK | 0.0 | Compressed 1 image · 40% smaller photo compressed.jpg (56 KB) |
+12-08 18:42:29.949  4456  4530 I IBMC-QA : | photo.jpg + person.png | image.metadata | OK | 0.0 |  photo clean.jpg (95 KB), person clean.png (3 KB) |
+12-08 18:42:30.114  4456  4530 I IBMC-QA : | photo.jpg + person.png | image.frame | OK | 0.2 |  photo framed.jpg (130 KB), person framed.png (44 KB) |
+12-08 18:42:30.181  4456  4530 I IBMC-QA : | photo.jpg + person.png | image.crop | OK | 0.1 |  photo cropped.jpg (92 KB), person cropped.png (3 KB) |
+12-08 18:42:30.222  4456  4530 I IBMC-QA : | photo.jpg + person.png | image.rotate | OK | 0.0 |  photo rotated.jpg (95 KB), person rotated.png (3 KB) |
+12-08 18:42:30.531  4456  4530 I IBMC-QA : | photo.jpg + person.png | image.ocr | FAIL | 0.3 | AdawatException: No text found |
+12-08 18:42:31.004  4456  4530 I IBMC-QA : | photo.jpg + person.png | image.qr | FAIL | 0.5 | AdawatException: No QR codes found |
+12-08 18:42:31.086  4456  4530 I IBMC-QA : | photo.jpg + person.png | image.topdf | OK | 0.1 |  Images.pdf (391 KB) |
+12-08 18:42:31.147  4456  4530 I IBMC-QA : | photo.jpg + person.png | image.collage | OK | 0.1 |  Collage.jpg (90 KB) |
+12-08 18:42:31.167   520  1187 I ActivityManager: Force stopping com.ibrata2.ibmc appid=10192 user=0: finished inst
+12-08 18:42:31.173   520  1187 I ActivityManager: Killing 4456:com.ibrata2.ibmc/u0a192 (adj 0): stop com.ibrata2.ibmc due to finished inst
+12-08 18:42:31.179  4439  4439 I AndroidRuntime: VM exiting with result code 0.
+12-08 18:42:31.469   520  2327 V ActivityManager: Got obituary of 4456:com.ibrata2.ibmc
+12-08 18:42:31.666   520   549 I ActivityManager: Force stopping com.ibrata2.ibmc appid=10192 user=-1: deletePackageX
+12-08 18:42:31.779   520   573 I PermissionManager: Removing permission com.ibrata2.ibmc.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION that used to be declared by com.ibrata2.ibmc
+12-08 18:42:31.831   520   573 I ActivityManager: Force stopping com.ibrata2.ibmc appid=10192 user=0: pkg removed
+12-08 18:42:31.857  1062  1062 D CarrierSvcBindHelper: onPackageRemoved: com.ibrata2.ibmc
+12-08 18:42:31.916   520   549 I ActivityManager: Force stopping com.ibrata2.ibmc.test appid=10193 user=-1: deletePackageX
+12-08 18:42:31.986   520   573 I ActivityManager: Force stopping com.ibrata2.ibmc.test appid=10193 user=0: pkg removed
+12-08 18:42:32.002  1062  1062 D CarrierSvcBindHelper: onPackageRemoved: com.ibrata2.ibmc.test
+12-08 18:42:32.035   520   634 V StorageManagerService: Package com.ibrata2.ibmc does not have legacy storage
+12-08 18:42:32.036   520   607 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=com.ibrata2.ibmc
+12-08 18:42:32.070   520   764 W WifiService: Couldn't get PackageInfo for package:com.ibrata2.ibmc
+12-08 18:42:32.070   520   764 D WifiService: Remove settings for package:com.ibrata2.ibmc
+12-08 18:42:32.077   520   764 D WifiConfigManager: Remove all networks for app ApplicationInfo{48eda4c com.ibrata2.ibmc}
+12-08 18:42:32.094   857   857 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_FULLY_REMOVED for com.ibrata2.ibmc for u0
+12-08 18:42:32.101  1645  2216 D MediaProvider: Deleted 1 Android/media items belonging to com.ibrata2.ibmc on /data/user/0/com.google.android.providers.media.module/databases/external.db
+12-08 18:42:32.103  1645  2216 D MediaProvider: Orphaned 1 items belonging to com.ibrata2.ibmc on /data/user/0/com.google.android.providers.media.module/databases/external.db
+12-08 18:42:32.110  1645  2216 D MediaGrants: Removed 0 media_grants for 0 user for com.ibrata2.ibmc. Reason: Package orphaned
+12-08 18:42:32.133   520   520 I Telecom : CarModeTracker: Package com.ibrata2.ibmc is not tracked.: SSH.oR@AWs🔒
+12-08 18:42:32.151   520   764 I PasspointManager: No app ops listener found for com.ibrata2.ibmc
+12-08 18:42:32.151   520   764 W WifiService: Couldn't get PackageInfo for package:com.ibrata2.ibmc
+12-08 18:42:32.151   520   764 D WifiService: Remove settings for package:com.ibrata2.ibmc
+12-08 18:42:32.151   520   764 D WifiConfigManager: Remove all networks for app ApplicationInfo{fde84fe com.ibrata2.ibmc}
+12-08 18:42:32.155   520   764 I PasspointManager: No app ops listener found for com.ibrata2.ibmc
+12-08 18:42:32.164   520   520 I ConditionProviders: Disallowing condition provider com.ibrata2.ibmc (userSet: true)
+12-08 18:42:32.281   520   764 W WifiService: Couldn't get PackageInfo for package:com.ibrata2.ibmc.test
+12-08 18:42:32.281   520   764 D WifiService: Remove settings for package:com.ibrata2.ibmc.test
+12-08 18:42:32.281   520   764 D WifiConfigManager: Remove all networks for app ApplicationInfo{5ad9af3 com.ibrata2.ibmc.test}
+12-08 18:42:32.306   520   764 I PasspointManager: No app ops listener found for com.ibrata2.ibmc.test
+12-08 18:42:32.344   520   634 V StorageManagerService: Package com.ibrata2.ibmc.test does not have legacy storage
+12-08 18:42:32.357   520   607 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=com.ibrata2.ibmc.test
+12-08 18:42:32.362   520   764 W WifiService: Couldn't get PackageInfo for package:com.ibrata2.ibmc.test
+12-08 18:42:32.362   520   764 D WifiService: Remove settings for package:com.ibrata2.ibmc.test
+12-08 18:42:32.362   520   764 D WifiConfigManager: Remove all networks for app ApplicationInfo{ea7ce72 com.ibrata2.ibmc.test}
+12-08 18:42:32.405   520   764 I PasspointManager: No app ops listener found for com.ibrata2.ibmc.test
+12-08 18:42:32.406   520   520 I Telecom : CarModeTracker: Package com.ibrata2.ibmc.test is not tracked.: SSH.oR@AW4🔒
+12-08 18:42:32.413   520   520 I ConditionProviders: Disallowing condition provider com.ibrata2.ibmc.test (userSet: true)
+12-08 18:42:32.436  5787 10986 I ProximityAuth: [RecentAppsMediator] Package removed: (user=UserHandle{0}) com.ibrata2.ibmc
+12-08 18:42:32.497  1645  2216 D MediaProvider: Deleted 0 Android/media items belonging to com.ibrata2.ibmc.test on /data/user/0/com.google.android.providers.media.module/databases/external.db
+12-08 18:42:32.528  1645  2216 D MediaGrants: Removed 0 media_grants for 0 user for com.ibrata2.ibmc.test. Reason: Package orphaned
+12-08 18:42:32.564  5787 10984 I ProximityAuth: [RecentAppsMediator] Package removed: (user=UserHandle{0}) com.ibrata2.ibmc.test
+12-08 18:42:32.590  5859 11020 I BlockstoreStorage: Clearing all the Blockstore Data for package com.ibrata2.ibmc [CONTEXT service_id=258 ]
+12-08 18:42:32.656   857   857 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_FULLY_REMOVED for com.ibrata2.ibmc.test for u0
+12-08 18:42:32.684  5859  5969 E WorkSourceUtil: Could not find package: com.ibrata2.ibmc
+12-08 18:42:32.690  5859  5983 I Icing   : doRemovePackageData com.ibrata2.ibmc
+12-08 18:42:32.797  1102  1102 D Launcher.Model: package removed received com.ibrata2.ibmc
+12-08 18:42:32.797  1102  1133 D PackageUpdatedTask: Removing app iconcom.ibrata2.ibmc
+12-08 18:42:32.807  1102  1133 D ModelWriter: removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.ibrata2.ibmc] removedComponents=[]]
+12-08 18:42:32.826  1648  1648 I AiAiEcho: AppFetcherImplV2 onPackageRemoved com.ibrata2.ibmc.
+12-08 18:42:32.977  5859 11021 W SQLiteLog: (28) double-quoted string literal: "com.ibrata2.ibmc"
+12-08 18:42:32.996  1648  1648 I AiAiEcho: AppFetcherImplV2 onPackageRemoved com.ibrata2.ibmc.test.
+12-08 18:42:33.038  1102  1102 D Launcher.Model: package removed received com.ibrata2.ibmc.test
+12-08 18:42:33.040  1102  1133 D PackageUpdatedTask: Removing app iconcom.ibrata2.ibmc.test
+12-08 18:42:33.053  5859 11024 I BlockstoreStorage: Clearing all the Blockstore Data for package com.ibrata2.ibmc.test [CONTEXT service_id=258 ]
+12-08 18:42:33.074  1102  1133 D ModelWriter: removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.ibrata2.ibmc.test] removedComponents=[]]
+12-08 18:42:33.145  5859  5979 E WorkSourceUtil: Could not find package: com.ibrata2.ibmc.test
+12-08 18:42:33.154  5859 11024 W SQLiteLog: (28) double-quoted string literal: "com.ibrata2.ibmc.test"
+12-08 18:42:33.230  5859  5983 I Icing   : doRemovePackageData com.ibrata2.ibmc.test
+12-08 18:42:34.832   520   573 V BackupManagerService: [UserID:0] restoreAtInstall pkg=com.ibrata2.ibmc token=3 restoreSet=0
+12-08 18:42:34.850  1062  1062 D CarrierSvcBindHelper: onPackageAdded: com.ibrata2.ibmc
+12-08 18:42:34.857   857   857 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.ibrata2.ibmc, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-08 18:42:34.867  1062  1387 D ImsResolver: maybeAddedImsService, packageName: com.ibrata2.ibmc
+12-08 18:42:34.893   842   872 V WindowManagerShell: Transition requested: android.os.BinderProxy@fd6d5a1 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ibrata2.ibmc/com.motalim.adawat.MainActivity } baseActivity=ComponentInfo{com.ibrata2.ibmc/com.motalim.adawat.MainActivity} topActivity=ComponentInfo{com.ibrata2.ibmc/com.motalim.adawat.MainActivity} origActivity=null realActivity=ComponentInfo{com.ibrata2.ibmc/com.motalim.adawat.MainActivity} numActivities=1 lastActiveTime=774781 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@f1633c6} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{15e8f87 com.motalim.adawat.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-08 18:42:34.894   520  2641 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.ibrata2.ibmc/com.motalim.adawat.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-08 18:42:34.908   520   813 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10194, mPackageName='com.ibrata2.ibmc, mAppProcessToken='null'}
+12-08 18:42:34.954 11103 11103 I om.ibrata2.ibmc: Late-enabling -Xcheck:jni
+12-08 18:42:34.965   520  2664 D CoreBackPreview: Window{6aeb836 u0 Splash Screen com.ibrata2.ibmc}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@57bd607, mPriority=0, mIsAnimationCallback=false}
+12-08 18:42:34.973   520   550 I ActivityManager: Start proc 11103:com.ibrata2.ibmc/u0a194 for next-top-activity {com.ibrata2.ibmc/com.motalim.adawat.MainActivity}
+12-08 18:42:35.007   520   539 V WindowManager: Sent Transition #6 createdAt=12-08 18:42:34.885 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ibrata2.ibmc/com.motalim.adawat.MainActivity } baseActivity=ComponentInfo{com.ibrata2.ibmc/com.motalim.adawat.MainActivity} topActivity=ComponentInfo{com.ibrata2.ibmc/com.motalim.adawat.MainActivity} origActivity=null realActivity=ComponentInfo{com.ibrata2.ibmc/com.motalim.adawat.MainActivity} numActivities=1 lastActiveTime=774781 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{4c02ce Task{fcf577c #8 type=standard A=10194:com.ibrata2.ibmc}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{28c25ef com.motalim.adawat.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-08 18:42:35.007   520   539 V WindowManager:     info={id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{4c02ce Task{fcf577c #8 type=standard A=10194:com.ibrata2.ibmc}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x3b46082 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{f1528fc Task{26d7e74 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x89af7f0 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-08 18:42:35.032 11103 11103 I om.ibrata2.ibmc: Using CollectorTypeCC GC.
+12-08 18:42:35.033 11103 11103 W om.ibrata2.ibmc: Unexpected CPU variant for x86: x86_64.
+12-08 18:42:35.033 11103 11103 W om.ibrata2.ibmc: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-08 18:42:35.033  1062  1062 D CarrierSvcBindHelper: onPackageModified: com.ibrata2.ibmc
+12-08 18:42:35.120  1062  1387 D ImsResolver: maybeAddedImsService, packageName: com.ibrata2.ibmc
+12-08 18:42:35.168  1648  1648 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.ibrata2.ibmc], userId:[0], reason:[package is added.].
+12-08 18:42:35.198 11103 11103 W ziparchive: Unable to open '/data/app/~~8AY6l5Piy5b0W--Yi-dy1A==/com.ibrata2.ibmc-x1J1xk4nNipJNbxbCKm-8g==/base.dm': No such file or directory
+12-08 18:42:35.198 11103 11103 W ziparchive: Unable to open '/data/app/~~8AY6l5Piy5b0W--Yi-dy1A==/com.ibrata2.ibmc-x1J1xk4nNipJNbxbCKm-8g==/base.dm': No such file or directory
+12-08 18:42:35.269  1648  1648 I AiAiEcho: AppFetcherImpl onPackageChanged com.ibrata2.ibmc.
+12-08 18:42:35.271  1648 11069 I AiAiEcho: AppIndexer Package:[com.ibrata2.ibmc] UserProfile:[0] Enabled:[true].
+12-08 18:42:35.271  1648 11069 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.ibrata2.ibmc], userId:[0], reason:[package is updated.].
+12-08 18:42:35.401 11103 11103 D nativeloader: Configuring clns-6 for other apk /data/app/~~8AY6l5Piy5b0W--Yi-dy1A==/com.ibrata2.ibmc-x1J1xk4nNipJNbxbCKm-8g==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~8AY6l5Piy5b0W--Yi-dy1A==/com.ibrata2.ibmc-x1J1xk4nNipJNbxbCKm-8g==/lib/x86_64:/data/app/~~8AY6l5Piy5b0W--Yi-dy1A==/com.ibrata2.ibmc-x1J1xk4nNipJNbxbCKm-8g==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.ibrata2.ibmc
+12-08 18:42:35.420  5859 11028 I BlockstoreStorage: Clearing Blockstore Data for package com.ibrata2.ibmc [CONTEXT service_id=258 ]
+12-08 18:42:35.423 11103 11103 V GraphicsEnvironment: ANGLE GameManagerService for com.ibrata2.ibmc: false
+12-08 18:42:35.423 11103 11103 V GraphicsEnvironment: com.ibrata2.ibmc is not listed in per-application setting
+12-08 18:42:35.427  5787 11016 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) com.ibrata2.ibmc
+12-08 18:42:35.428  5787 10969 I FontLog : Package com.ibrata2.ibmc has no metadata [CONTEXT service_id=132 ]
+12-08 18:42:35.962   520  2662 D CoreBackPreview: Window{3c82616 u0 com.ibrata2.ibmc/com.motalim.adawat.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f9dad25, mPriority=0, mIsAnimationCallback=false}
+12-08 18:42:37.104   520   539 W ziparchive: Unable to open '/data/app/~~8AY6l5Piy5b0W--Yi-dy1A==/com.ibrata2.ibmc-x1J1xk4nNipJNbxbCKm-8g==/base.dm': No such file or directory
+12-08 18:42:37.106   520   539 I ActivityTaskManager: Displayed com.ibrata2.ibmc/com.motalim.adawat.MainActivity for user 0: +2s222ms
+12-08 18:42:37.173   520  2665 D CoreBackPreview: Window{6aeb836 u0 Splash Screen com.ibrata2.ibmc EXITING}: Setting back callback null
+12-08 18:42:37.174   520  2665 W InputManager-JNI: Input channel object '6aeb836 Splash Screen com.ibrata2.ibmc (client)' was disposed without first being removed with the input manager!
+12-08 18:42:37.855 11103 11103 W om.ibrata2.ibmc: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (unsupported, reflection, allowed)
+12-08 18:42:37.885   520  2555 I ImeTracker: com.ibrata2.ibmc:f5e3f826: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-08 18:42:37.885   520  2555 I ImeTracker: com.ibrata2.ibmc:f5e3f826: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-08 18:42:37.891  1554  1554 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.ibrata2.ibmc fieldId=0 fieldName=null extras=null}, false)
+12-08 18:42:41.493 11103 11185 D ProfileInstaller: Installing profile for com.ibrata2.ibmc
+12-08 18:42:41.552   520   548 W ProcessStats: Tracking association SourceState{77a4809 com.ibrata2.ibmc/10194 BTop #14311} whose proc state 2 is better than process ProcessState{518f52c com.google.android.gms.persistent/10131 pkg=com.google.android.gms} proc state 4 (854 skipped)
+12-08 18:42:43.336   520   624 W InputDispatcher: Not sending touch gesture to 92ded4e ActivityRecordInputSink com.ibrata2.ibmc/com.motalim.adawat.MainActivity because it has config NO_INPUT_CHANNEL
