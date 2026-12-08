@@ -1,0 +1,60 @@
+QA | Video | v.whatsapp WhatsApp Size | clip.mp4 | OK | 2.1 |  clip whatsapp.mp4 (1562 KB) |
+QA | Video | v.split Cut into Parts | clip.mp4 | OK | 0.1 |  clip part 1.mp4 (591 KB), clip part 2.mp4 (1109 KB), clip part 3.mp4 (1650 KB), clip part 4.mp4 (319 KB) |
+QA | Video | v.mute Mute | clip.mp4 | OK | 0.0 |  clip muted.mp4 (1776 KB) |
+QA | Video | v.speech.ar Speech to Text (Arabic) | clip.mp4 | TIMEOUT | 60.1 |  |
+QA | Video | v.speech.en Speech to Text (English) | clip.mp4 | TIMEOUT | 60.1 |  |
+QA | Video | v.noai Remove AI Info | clip.mp4 | OK | 0.3 | No AI information was found; saved a clean copy clip clean.mp4 (1934 KB) |
+QA | Video | v.aicheck Check for AI Info | clip.mp4 | OK | 0.1 | No AI information found |
+QA | Audio | a.m4a To M4A | song.mp3 | OK | 0.2 |  song.m4a (230 KB) |
+QA | Audio | a.wav To WAV | song.mp3 | OK | 0.1 |  song.wav (1726 KB) |
+QA | Audio | a.speech.ar Speech to Text (Arabic) | speech.wav | TIMEOUT | 60.0 |  |
+QA | Audio | a.speech.en Speech to Text (English) | speech.wav | TIMEOUT | 60.0 |  |
+QA | Audio | a.vocals Separate the Singer's Voice | song.mp3 | OK | 13.0 | The singer's voice is ready song vocals.m4a (355 KB) |
+QA | Audio | a.karaoke Music Without Vocals | song.mp3 | OK | 12.1 | The music without the voice is ready song music.m4a (360 KB) |
+QA | Audio | a.noai Remove AI Info | song.mp3 | OK | 0.2 | No AI information was found; saved a clean copy song clean.m4a (230 KB) |
+QA | Audio | a.aicheck Check for AI Info | song.mp3 | OK | 0.0 | No AI information found |
+QA | Image | i.jpg To JPG | photo.jpg | OK | 0.1 |  photo.jpg (143 KB) |
+QA | Image | i.png To PNG | photo.jpg | OK | 0.1 |  photo.png (387 KB) |
+QA | Image | i.heic To HEIC | photo.jpg | OK | 0.2 |  photo.heic (105 KB) |
+QA | Image | i.pdf To PDF | photo.jpg + person.png | OK | 0.1 |  photo.pdf (443 KB) |
+QA | Image | i.compress Compress | photo.jpg | OK | 0.0 |  photo small.jpg (112 KB) |
+2026-12-08 18:41:09.838503+0000 IBMC[2908:27483] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-08 18:41:09.838685+0000 IBMC[2908:27483] Errors found! Invalidating cache...
+2026-12-08 18:41:10.273078+0000 IBMC[2908:27483] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-08 18:41:10.273225+0000 IBMC[2908:27483] Errors found! Invalidating cache...
+QA | Image | i.nobg Remove Background | person.png | FAIL | 1.3 | No subject was found in this picture |
+QA | Image | i.story Story 9:16 | photo.jpg | OK | 0.7 |  photo story.jpg (155 KB) |
+QA | Image | i.post Post 4:5 | photo.jpg | OK | 0.4 |  photo post.jpg (124 KB) |
+QA | Image | i.square Square 1:1 | photo.jpg | OK | 0.3 |  photo square.jpg (112 KB) |
+2026-12-08 18:41:13.676782+0000 IBMC[2908:22641] [Query] Error for queryMetaDataSync: 2
+2026-12-08 18:41:13.678773+0000 IBMC[2908:22641] [Query] Error for queryMetaDataSync: 2
+2026-12-08 18:41:13.680610+0000 IBMC[2908:22641] [Query] Error for queryMetaDataSync: 2
+2026-12-08 18:41:13.730043+0000 IBMC[2908:34777] [Query] Error for queryMetaDataSync: 2
+2026-12-08 18:41:13.732423+0000 IBMC[2908:34777] [Query] Error for queryMetaDataSync: 2
+2026-12-08 18:41:13.736816+0000 IBMC[2908:34777] [Query] Error for queryMetaDataSync: 2
+2026-12-08 18:41:13.799120+0000 IBMC[2908:34777] [Query] Error for queryMetaDataSync: 2
+2026-12-08 18:41:13.800310+0000 IBMC[2908:34777] [Query] Error for queryMetaDataSync: 2
+2026-12-08 18:41:13.801920+0000 IBMC[2908:34777] [Query] Error for queryMetaDataSync: 2
+QA | Image | i.ocr Copy Text | photo.jpg | OK | 1.7 |  photo text.txt (0 KB) |
+QA | Image | i.noai Remove AI Info | photo.jpg | OK | 0.1 | No AI information was found; saved a clean copy photo clean.jpg (143 KB) |
+QA | Image | i.aicheck Check for AI Info | photo.jpg | OK | 0.0 | No AI information found |
+QA | PDF | p.merge Merge PDFs | doc.pdf + doc2.pdf | OK | 0.0 |  doc merged.pdf (6 KB) |
+QA | PDF | p.png Pages to PNG | doc.pdf | OK | 0.0 |  doc page 1.png (47 KB), doc page 2.png (48 KB) |
+QA | PDF | p.txt To Text | doc.pdf | OK | 0.0 |  doc.txt (0 KB) |
+Test Case '-[IBMCTests.ToolsTests testEveryTool]' passed (315.044 seconds).
+Test Suite 'ToolsTests' passed at 2026-12-08 18:41:14.216.
+	 Executed 1 test, with 0 failures (0 unexpected) in 315.044 (315.045) seconds
+Test Suite 'IBMCTests.xctest' passed at 2026-12-08 18:41:14.217.
+	 Executed 1 test, with 0 failures (0 unexpected) in 315.044 (315.046) seconds
+Test Suite 'All tests' passed at 2026-12-08 18:41:14.217.
+	 Executed 1 test, with 0 failures (0 unexpected) in 315.044 (315.047) seconds
+2026-12-08 18:41:15.181 xcodebuild[1419:7250] [MT] IDETestOperationsObserverDebug: 373.590 elapsed -- Testing started completed.
+2026-12-08 18:41:15.181 xcodebuild[1419:7250] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-08 18:41:15.181 xcodebuild[1419:7250] [MT] IDETestOperationsObserverDebug: 373.590 sec, +373.590 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/ibra-mc/ibra-mc/ios/build/Logs/Test/Test-IBMC-2026.12.08_18-34-43-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
