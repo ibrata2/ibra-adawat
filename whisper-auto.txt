@@ -1,0 +1,13 @@
+1
+00:00:00,000 --> 00:00:02,880
+ "Hello, this is a test of the converter.
+
+2
+00:00:02,880 --> 00:00:05,640
+ The music plays behind the voice, and the
+
+3
+00:00:05,640 --> 00:00:07,280
+ voice should come out clean."
+
+

@@ -1,0 +1,40 @@
+— 2026-12-08 18:44
+clip.mp4: —
+clip2.mp4: —
+— 2026-12-08 18:47
+photo.jpg: —
+person.png: —
+2026-12-08 18:33 DirectML unavailable, using the CPU: [ErrorCode:RuntimeException] E:\_work\1\s\onnxruntime\core\providers\dml\dml_provider_factory.cc(520)\onnxruntime.dll!00007FF9F265B160: (caller: 00007FF9F265B46A) Exception(1) tid(1c68) C0262002 Specified display adapter handle is invalid.
+
+2026-12-08 18:33 DirectML unavailable, using the CPU: [ErrorCode:RuntimeException] E:\_work\1\s\onnxruntime\core\providers\dml\dml_provider_factory.cc(520)\onnxruntime.dll!00007FF9F265B160: (caller: 00007FF9F265B46A) Exception(1) tid(1d70) C0262002 Specified display adapter handle is invalid.
+
+2026-12-08 18:36 DirectML unavailable, using the CPU: [ErrorCode:RuntimeException] E:\_work\1\s\onnxruntime\core\providers\dml\dml_provider_factory.cc(520)\onnxruntime.dll!00007FF9F1C7B160: (caller: 00007FF9F1C7B46A) Exception(1) tid(39c) C0262002 Specified display adapter handle is invalid.
+
+2026-12-08 18:36 DirectML unavailable, using the CPU: [ErrorCode:RuntimeException] E:\_work\1\s\onnxruntime\core\providers\dml\dml_provider_factory.cc(520)\onnxruntime.dll!00007FF9F1C7B160: (caller: 00007FF9F1C7B46A) Exception(1) tid(24cc) C0262002 Specified display adapter handle is invalid.
+
+2026-12-08 18:36 DirectML unavailable, using the CPU: [ErrorCode:RuntimeException] E:\_work\1\s\onnxruntime\core\providers\dml\dml_provider_factory.cc(520)\onnxruntime.dll!00007FF9F1C7B160: (caller: 00007FF9F1C7B46A) Exception(1) tid(584) C0262002 Specified display adapter handle is invalid.
+
+2026-12-08 18:37 DirectML unavailable, using the CPU: [ErrorCode:RuntimeException] E:\_work\1\s\onnxruntime\core\providers\dml\dml_provider_factory.cc(520)\onnxruntime.dll!00007FF9F1C7B160: (caller: 00007FF9F1C7B46A) Exception(1) tid(1cac) C0262002 Specified display adapter handle is invalid.
+
+2026-12-08 18:37 DirectML unavailable, using the CPU: [ErrorCode:RuntimeException] E:\_work\1\s\onnxruntime\core\providers\dml\dml_provider_factory.cc(520)\onnxruntime.dll!00007FF9F265B160: (caller: 00007FF9F265B46A) Exception(1) tid(1b6c) C0262002 Specified display adapter handle is invalid.
+
+2026-12-08 18:38 DirectML unavailable, using the CPU: [ErrorCode:RuntimeException] E:\_work\1\s\onnxruntime\core\providers\dml\dml_provider_factory.cc(520)\onnxruntime.dll!00007FF9F265B160: (caller: 00007FF9F265B46A) Exception(1) tid(7d8) C0262002 Specified display adapter handle is invalid.
+
+2026-12-08 18:39 DirectML unavailable, using the CPU: [ErrorCode:RuntimeException] E:\_work\1\s\onnxruntime\core\providers\dml\dml_provider_factory.cc(520)\onnxruntime.dll!00007FF9F265B160: (caller: 00007FF9F265B46A) Exception(1) tid(60c) C0262002 Specified display adapter handle is invalid.
+
+2026-12-08 18:39 DirectML unavailable, using the CPU: [ErrorCode:RuntimeException] E:\_work\1\s\onnxruntime\core\providers\dml\dml_provider_factory.cc(520)\onnxruntime.dll!00007FF9F265B160: (caller: 00007FF9F265B46A) Exception(1) tid(2644) C0262002 Specified display adapter handle is invalid.
+
+2026-12-08 18:40 DirectML unavailable, using the CPU: [ErrorCode:RuntimeException] E:\_work\1\s\onnxruntime\core\providers\dml\dml_provider_factory.cc(520)\onnxruntime.dll!00007FF9F265B160: (caller: 00007FF9F265B46A) Exception(1) tid(24ac) C0262002 Specified display adapter handle is invalid.
+
+2026-12-08 18:40 DirectML unavailable, using the CPU: [ErrorCode:RuntimeException] E:\_work\1\s\onnxruntime\core\providers\dml\dml_provider_factory.cc(520)\onnxruntime.dll!00007FF9F265B160: (caller: 00007FF9F265B46A) Exception(1) tid(16e4) C0262002 Specified display adapter handle is invalid.
+
+2026-12-08 18:41 DirectML unavailable, using the CPU: [ErrorCode:RuntimeException] E:\_work\1\s\onnxruntime\core\providers\dml\dml_provider_factory.cc(520)\onnxruntime.dll!00007FF9F265B160: (caller: 00007FF9F265B46A) Exception(1) tid(203c) C0262002 Specified display adapter handle is invalid.
+
+2026-12-08 18:41 DirectML unavailable, using the CPU: [ErrorCode:RuntimeException] E:\_work\1\s\onnxruntime\core\providers\dml\dml_provider_factory.cc(520)\onnxruntime.dll!00007FF9F265B160: (caller: 00007FF9F265B46A) Exception(1) tid(1534) C0262002 Specified display adapter handle is invalid.
+
+2026-12-08 18:46 DirectML unavailable, using the CPU: [ErrorCode:RuntimeException] E:\_work\1\s\onnxruntime\core\providers\dml\dml_provider_factory.cc(520)\onnxruntime.dll!00007FF9F431B160: (caller: 00007FF9F431B46A) Exception(1) tid(1cac) C0262002 Specified display adapter handle is invalid.
+
+2026-12-08 18:46 DirectML unavailable, using the CPU: [ErrorCode:RuntimeException] E:\_work\1\s\onnxruntime\core\providers\dml\dml_provider_factory.cc(520)\onnxruntime.dll!00007FF9F431B160: (caller: 00007FF9F431B46A) Exception(1) tid(68c) C0262002 Specified display adapter handle is invalid.
+
+2026-12-08 18:48 DirectML unavailable, using the CPU: [ErrorCode:RuntimeException] E:\_work\1\s\onnxruntime\core\providers\dml\dml_provider_factory.cc(520)\onnxruntime.dll!00007FF9F431B160: (caller: 00007FF9F431B46A) Exception(1) tid(ae8) C0262002 Specified display adapter handle is invalid.
+
