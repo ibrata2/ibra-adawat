@@ -20,7 +20,7 @@ struct PromoApp: Identifiable, Hashable {
 @MainActor
 final class PromoFeed: ObservableObject {
     @Published var apps: [PromoApp] = []
-    private let url = URL(string: "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/promo/apps.json")!
+    private let url = URL(string: "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/promo/apps.json")!
 
     init() { apps = Self.parse(UserDefaults.standard.data(forKey: "promo") ?? Data()) }
 

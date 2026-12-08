@@ -7,12 +7,12 @@ using Adawat.Core;
 namespace Adawat.App;
 
 /// <summary>
-/// Updates from the GitHub releases of ibrata2/ibra-adawat: compares the latest release's version with this copy, downloads
+/// Updates from the GitHub releases of ibrata2/ibra-mc: compares the latest release's version with this copy, downloads
 /// IBMC-Setup-x64.exe and runs it quietly; the installer closes Ibra MC, installs over it and starts it again.
 /// </summary>
 public static class Updater
 {
-    private const string LatestUrl = "https://api.github.com/repos/ibrata2/ibra-adawat/releases/latest";
+    private const string LatestUrl = "https://api.github.com/repos/ibrata2/ibra-mc/releases/latest";
     private const string AssetName = "IBMC-Setup-x64.exe";
 
     public sealed record Release(Version Version, string Tag, string Notes, string DownloadUrl, long Size);

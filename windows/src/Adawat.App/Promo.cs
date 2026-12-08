@@ -16,7 +16,7 @@ namespace Adawat.App;
 /// </summary>
 public static class Promo
 {
-    private const string FeedUrl = "https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/promo/apps.json";
+    private const string FeedUrl = "https://raw.githubusercontent.com/ibrata2/ibra-mc/main/promo/apps.json";
     private static readonly string CachePath = Path.Combine(Settings.Folder, "promo.json");
 
     public sealed record Item(string Name, string Ar, string En, string Link, string? Icon, string? Color, string? Badge)

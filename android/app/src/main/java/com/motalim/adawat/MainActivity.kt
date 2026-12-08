@@ -207,7 +207,7 @@ private fun MyApps() {
     androidx.compose.runtime.LaunchedEffect(Unit) {
         val json = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             runCatching {
-                val connection = java.net.URL("https://raw.githubusercontent.com/ibrata2/ibra-adawat/main/promo/apps.json?t=${System.currentTimeMillis()}")
+                val connection = java.net.URL("https://raw.githubusercontent.com/ibrata2/ibra-mc/main/promo/apps.json?t=${System.currentTimeMillis()}")
                     .openConnection() as java.net.HttpURLConnection
                 connection.connectTimeout = 8000
                 connection.readTimeout = 8000
