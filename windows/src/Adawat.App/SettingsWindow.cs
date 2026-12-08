@@ -22,7 +22,7 @@ public static class SettingsWindow
     public static ToolWindow Make()
     {
         var settings = Settings.Current;
-        var window = new ToolWindow("IBMC Settings", 460);
+        var window = new ToolWindow("Ibra MC Settings", 460);
         var stack = new StackPanel();
         void Section(string title) { stack.Children.Add(UI.Text(title, 12, FontWeights.SemiBold, Theme.Muted).Pad(0, 6)); }
         void Save() => settings.Save();
@@ -65,7 +65,7 @@ public static class SettingsWindow
         }, icon: "\uE895");
         stack.Children.Add(UI.Row(L10n.IsArabic ? "التحديث" : "Update", checkButton, 36));
         stack.Children.Add(updateState);
-        stack.Children.Add(UI.Check(L10n.IsArabic ? "البحث عن نسخة جديدة عند التشغيل" : "Look for a new version when IBMC starts",
+        stack.Children.Add(UI.Check(L10n.IsArabic ? "البحث عن نسخة جديدة عند التشغيل" : "Look for a new version when Ibra MC starts",
                                     settings.AutoCheckUpdates, v => { settings.AutoCheckUpdates = v; Save(); }).Pad(0, 4));
         stack.Children.Add(UI.Divider());
 
@@ -74,7 +74,7 @@ public static class SettingsWindow
                                     settings.StartRightAway, v => { settings.StartRightAway = v; Save(); HomeWindow.RefreshShared(); }).Pad(0, 4));
         stack.Children.Add(UI.Text(L10n.IsArabic ? "إذا مطفية، كل مهمة تنتظر بقائمة المهام لحد ما تضغط «ابدأ»." : "When off, every task waits in the task list until you press Start.",
                                    11.5, color: Theme.Muted, wrap: true).Pad(0, 2));
-        stack.Children.Add(UI.Check("Start IBMC when Windows starts", Startup.IsEnabled, Startup.Set).Pad(0, 4));
+        stack.Children.Add(UI.Check("Start Ibra MC when Windows starts", Startup.IsEnabled, Startup.Set).Pad(0, 4));
         var restart = UI.Button("Restart Now", () =>
         {
             AdawatApp.Restart();
@@ -94,7 +94,7 @@ public static class SettingsWindow
             restart.Visibility = v != (L10n.IsArabic ? "ar" : "en") ? Visibility.Visible : Visibility.Collapsed;
         })));
         var restartRow = new DockPanel { LastChildFill = false };
-        var note = UI.Caption("IBMC restarts to change the language.");
+        var note = UI.Caption("Ibra MC restarts to change the language.");
         DockPanel.SetDock(restart, Dock.Right);
         restartRow.Children.Add(restart);
         restartRow.Children.Add(note);
@@ -105,7 +105,7 @@ public static class SettingsWindow
 
         stack.Children.Add(UI.Divider());
         Section(L10n.IsArabic ? "حول" : "About");
-        stack.Children.Add(UI.Text("IBMC — Ibrahim Multimedia Converter", 13, FontWeights.SemiBold));
+        stack.Children.Add(UI.Text("Ibra MC — Ibrahim Multimedia Converter", 13, FontWeights.SemiBold));
         stack.Children.Add(UI.Text("برمجة وتطوير ابراهيم الخزرجي", 13).Pad(0, 2));
         var links = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 6, 0, 0) };
         void Open(string url) { try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); } catch (Exception) { } }

@@ -20,10 +20,10 @@ extension URL {
     }
 }
 
-/// Where results go: Documents/IBMC, which the Files app shows under "On My iPhone › IBMC".
+/// Where results go: Documents/Ibra MC, which the Files app shows under "On My iPhone › Ibra MC".
 enum Outputs {
     static var folder: URL {
-        let url = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("IBMC", isDirectory: true)
+        let url = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Ibra MC", isDirectory: true)
         try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         return url
     }

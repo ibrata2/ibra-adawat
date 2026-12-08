@@ -1,12 +1,12 @@
 ==============================================
-        IBMC — Ibrahim Multimedia Converter
+        Ibra MC — Ibrahim Multimedia Converter
               الإصدار {VERSION}
 ==============================================
 
 أهلاً وسهلاً بيك 🌹
-شكراً لأنك نزّلت IBMC — محوّل الوسائط الشامل.
+شكراً لأنك نزّلت Ibra MC — محوّل الوسائط الشامل.
 
-IBMC يحوّل ويعدّل الفيديو والصوت والصور وملفات PDF بضغطة وحدة:
+Ibra MC يحوّل ويعدّل الفيديو والصوت والصور وملفات PDF بضغطة وحدة:
   • تحويل الفيديو والصوت والصور لكل الصيغ
   • ضغط الفيديو وحجم الواتساب ومقاسات السوشيال ميديا
   • الكلام إلى نص (عربي فصيح وإنجليزي) مع ترجمة وملفات SRT
@@ -36,7 +36,7 @@ IBMC يحوّل ويعدّل الفيديو والصوت والصور وملفا
 
 
 ==============================================
-Welcome! Thank you for downloading IBMC {VERSION}.
+Welcome! Thank you for downloading Ibra MC {VERSION}.
 Developed by Ibrahim Al-Khazraji.
 
 Apps website:  https://ibraprogram.netlify.app/

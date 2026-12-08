@@ -8,7 +8,7 @@ namespace Adawat.App;
 
 /// <summary>
 /// Updates from the GitHub releases of ibrata2/ibra-adawat: compares the latest release's version with this copy, downloads
-/// IBMC-Setup-x64.exe and runs it quietly; the installer closes IBMC, installs over it and starts it again.
+/// IBMC-Setup-x64.exe and runs it quietly; the installer closes Ibra MC, installs over it and starts it again.
 /// </summary>
 public static class Updater
 {
@@ -95,14 +95,14 @@ public static class Updater
         if (_offer != null) { _offer.Activate(); return; }
         var window = new ToolWindow(T("Update available", "يوجد تحديث"), 440);
         var stack = new StackPanel();
-        stack.Children.Add(UI.Text(T($"IBMC {release.Version} is available", $"نسخة IBMC {release.Version} متوفرة"), 15, FontWeights.SemiBold));
+        stack.Children.Add(UI.Text(T($"Ibra MC {release.Version} is available", $"نسخة Ibra MC {release.Version} متوفرة"), 15, FontWeights.SemiBold));
         stack.Children.Add(UI.Caption(T($"You have {CurrentText}. Download size {Format.Bytes(release.Size)}.",
                                         $"نسختك {CurrentText}. حجم التحميل {Format.Bytes(release.Size)}.")).Pad(0, 4));
         var progress = new ProgressBar { Height = 6, Minimum = 0, Maximum = 1, Margin = new Thickness(0, 12, 0, 4), Foreground = Theme.Accent, Background = Theme.ButtonFill, BorderThickness = new Thickness(0), Visibility = Visibility.Collapsed };
         var state = UI.Caption("");
         stack.Children.Add(progress);
         stack.Children.Add(state);
-        stack.Children.Add(UI.Caption(T("IBMC closes while it updates and opens again when done.", "البرنامج يتسكّر أثناء التحديث ويرجع يفتح وحده.")).Pad(0, 8));
+        stack.Children.Add(UI.Caption(T("Ibra MC closes while it updates and opens again when done.", "البرنامج يتسكّر أثناء التحديث ويرجع يفتح وحده.")).Pad(0, 8));
         window.Body = stack;
         var cancel = new CancellationTokenSource();
         Button? update = null;

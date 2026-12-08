@@ -12,7 +12,7 @@ namespace Adawat.App;
 
 /// <summary>
 /// "My apps": adverts for Ibrahim's other apps, read from promo/apps.json in the GitHub repository, so a new advert is
-/// published by editing that file, with no new IBMC version. The last list is kept for offline use.
+/// published by editing that file, with no new Ibra MC version. The last list is kept for offline use.
 /// </summary>
 public static class Promo
 {

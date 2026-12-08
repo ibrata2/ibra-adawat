@@ -24,8 +24,8 @@ public static class InstrumentsWindow
         name.TextTrimming = TextTrimming.CharacterEllipsis;
         stack.Children.Add(name);
         stack.Children.Add(UI.Caption(T(
-            "IBMC splits the song into its parts. Listen to each, then keep it, remove it, or have it played on another instrument (violin → saxophone, guitar → oud-like koto…).",
-            "IBMC يفصل الأغنية لأجزائها. اسمع كل جزء، وبعدها خليه، أو احذفه، أو خليه ينعزف بآلة ثانية (كمان ← ساكسفون، گيتار ← قانون…).")).Pad(0, 6));
+            "Ibra MC splits the song into its parts. Listen to each, then keep it, remove it, or have it played on another instrument (violin → saxophone, guitar → oud-like koto…).",
+            "Ibra MC يفصل الأغنية لأجزائها. اسمع كل جزء، وبعدها خليه، أو احذفه، أو خليه ينعزف بآلة ثانية (كمان ← ساكسفون، گيتار ← قانون…).")).Pad(0, 6));
 
         var status = UI.Text("", 12, color: Theme.Muted, wrap: true);
         var bar = new ProgressBar { Height = 4, Minimum = 0, Maximum = 1, Foreground = Theme.Accent, Background = Theme.ButtonFill, BorderThickness = new Thickness(0),

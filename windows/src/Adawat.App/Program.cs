@@ -89,7 +89,7 @@ public sealed class AdawatApp : Application
         {
             Settings.Current.HasSeenWelcome = true;
             Settings.Current.Save();
-            Hud.Shared.ShowMessage(L10n.T("Right-click any file and choose IBMC"), Hud.Style.Success);
+            Hud.Shared.ShowMessage(L10n.T("Right-click any file and choose Ibra MC"), Hud.Style.Success);
         }
     }
 

@@ -4,7 +4,7 @@ import Accelerate
 import CoreML
 
 /// Splits a song into the singer's voice and the music with MDX-Net ("UVR-MDX-NET-Voc_FT" from Ultimate Vocal Remover, MIT),
-/// the same model and steps as IBMC for Windows. The model predicts the voice; the music is the original minus the voice.
+/// the same model and steps as Ibra MC for Windows. The model predicts the voice; the music is the original minus the voice.
 /// The model is converted to Core ML when the app is built and ships inside it, so everything runs on the phone, offline,
 /// on the Neural Engine or graphics when Core ML can and on the CPU otherwise.
 enum VocalSeparation {
@@ -55,7 +55,7 @@ enum VocalSeparation {
         func prepare() throws {
             if model != nil { return }
             guard let url = Bundle.main.url(forResource: "VocalModel", withExtension: "mlmodelc") else {
-                throw OpError("The voice model is missing. Reinstall IBMC.", "نموذج الصوت ناقص. نزّل IBMC من جديد.")
+                throw OpError("The voice model is missing. Reinstall IBMC.", "نموذج الصوت ناقص. نزّل Ibra MC من جديد.")
             }
             let configuration = MLModelConfiguration()
             configuration.computeUnits = .all

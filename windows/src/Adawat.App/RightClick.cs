@@ -9,7 +9,7 @@ using Microsoft.Win32;
 namespace Adawat.App;
 
 /// <summary>
-/// "IBMC" in Explorer's right-click menu, for files and folders. Explorer starts IBMC.exe --open "file" once per
+/// "Ibra MC" in Explorer's right-click menu, for files and folders. Explorer starts IBMC.exe --open "file" once per
 /// selected item; the first copy runs the app, the others pass their file through a named pipe, and the app gathers what
 /// arrives within a moment into one selection.
 /// </summary>
@@ -39,7 +39,7 @@ public static partial class RightClick
             foreach (var target in new[] { "*", "Directory" })
             {
                 using var key = Registry.CurrentUser.CreateSubKey($@"Software\Classes\{target}\shell\{Verb}");
-                key.SetValue("MUIVerb", "IBMC");
+                key.SetValue("MUIVerb", "Ibra MC");
                 key.SetValue("Icon", $"\"{exe}\",0");
                 key.SetValue("MultiSelectModel", "Player");
                 key.SetValue("Position", "Top");

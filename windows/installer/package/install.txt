@@ -1,5 +1,5 @@
 ==============================================
-     تعليمات تنصيب IBMC — الإصدار {VERSION}
+     تعليمات تنصيب Ibra MC — الإصدار {VERSION}
 ==============================================
 
 1) فك الضغط أولاً
@@ -7,7 +7,7 @@
    لا تشغّل ملف التنصيب من داخل الملف المضغوط مباشرة.
 
 2) شغّل ملف التنصيب
-   افتح الملف:  IBMC-Setup-x64.exe
+   افتح الملف:  Ibra-MC-Setup-x64.exe
    ما يحتاج صلاحيات مدير (Administrator)، ينصب لحسابك.
 
 3) إذا طلعت رسالة «Windows protected your PC» الزرگة
@@ -15,8 +15,8 @@
    اضغط «More info» (معلومات إضافية) ← بعدها «Run anyway» (تشغيل على أي حال).
 
 4) كمّل خطوات التنصيب واضغط «Install».
-   بعد التنصيب تلكى IBMC بقائمة ابدأ (وعلى سطح المكتب إذا اخترت الأيقونة)،
-   وبالكليك يمين على أي ملف تلكى «IBMC».
+   بعد التنصيب تلكى Ibra MC بقائمة ابدأ (وعلى سطح المكتب إذا اخترت الأيقونة)،
+   وبالكليك يمين على أي ملف تلكى «Ibra MC».
 
 5) التحديثات
    البرنامج يبحث عن نسخة جديدة وحده عند التشغيل،
@@ -42,8 +42,8 @@
 ==============================================
 How to install (English)
   1. Extract the ZIP (right-click → Extract All).
-  2. Run IBMC-Setup-x64.exe (no administrator rights needed).
+  2. Run Ibra-MC-Setup-x64.exe (no administrator rights needed).
   3. If Windows SmartScreen appears: More info → Run anyway.
-  4. Finish the setup. IBMC updates itself from Settings → Check for updates.
+  4. Finish the setup. Ibra MC updates itself from Settings → Check for updates.
 Request an app: https://ibraprogram.netlify.app/requests
 ==============================================

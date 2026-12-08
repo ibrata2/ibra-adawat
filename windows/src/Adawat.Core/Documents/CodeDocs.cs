@@ -173,7 +173,7 @@ public static class CodeDocs
         var lines = Lines(path);
         using var word = WordprocessingDocument.Create(output, WordprocessingDocumentType.Document);
         word.PackageProperties.Title = Path.GetFileName(path);
-        word.PackageProperties.Creator = "IBMC";
+        word.PackageProperties.Creator = "Ibra MC";
         var main = word.AddMainDocumentPart();
         var body = new Body();
 

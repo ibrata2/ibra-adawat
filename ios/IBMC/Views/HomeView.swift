@@ -91,7 +91,7 @@ struct HomeView: View {
         HStack(spacing: 12) {
             Image("Logo").resizable().frame(width: 52, height: 52)
             VStack(alignment: .leading, spacing: 2) {
-                Text("IBMC").font(.title2.bold())
+                Text("Ibra MC").font(.title2.bold())
                 Text("Ibrahim Multimedia Converter").font(.caption).foregroundStyle(.secondary)
             }
             Spacer()

@@ -1,4 +1,4 @@
-name: Build IBMC (Windows, Android, iPhone)
+name: Build Ibra MC (Windows, Android, iPhone)
 
 on:
   push:
@@ -286,8 +286,8 @@ jobs:
           version = "2.0.${{ github.run_number }}"
           package = "src/windows/installer/package"
           texts = {"1- ترحيب ومعلومات المطور.txt": "welcome.txt", "2- تعليمات التنصيب.txt": "install.txt"}
-          with zipfile.ZipFile(f"out/IBMC-{version}.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-              z.write("out/IBMC-Setup-x64.exe", "IBMC-Setup-x64.exe")
+          with zipfile.ZipFile(f"out/Ibra-MC-{version}.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+              z.write("out/IBMC-Setup-x64.exe", "Ibra-MC-Setup-x64.exe")
               for name, source in texts.items():
                   text = open(f"{package}/{source}", encoding="utf-8").read().replace("{VERSION}", version)
                   # Windows line endings and a byte-order mark, so Notepad shows the Arabic right on every Windows.
@@ -299,9 +299,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v2.0.${{ github.run_number }}
-          name: IBMC — Ibrahim Multimedia Converter 2.0.${{ github.run_number }}
+          name: Ibra MC — Ibrahim Multimedia Converter 2.0.${{ github.run_number }}
           make_latest: true
           files: out/*
           body: |
-            IBMC — Ibrahim Multimedia Converter — نسخة مطوّرة من [أدوات](https://github.com/motalim-ai/adawat) (GPL v3).
-            **ويندوز:** IBMC-2.0.${{ github.run_number }}.zip (المفضّل للتنزيل والنشر) أو IBMC-Setup-x64.exe · **أندرويد:** IBMC-Android.apk · **آيفون (بدون توقيع):** IBMC-iOS-unsigned.ipa
+            Ibra MC — Ibrahim Multimedia Converter — نسخة مطوّرة من [أدوات](https://github.com/motalim-ai/adawat) (GPL v3).
+            **ويندوز:** Ibra-MC-2.0.${{ github.run_number }}.zip (المفضّل للتنزيل والنشر) أو IBMC-Setup-x64.exe · **أندرويد:** IBMC-Android.apk · **آيفون (بدون توقيع):** IBMC-iOS-unsigned.ipa

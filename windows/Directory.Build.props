@@ -13,7 +13,7 @@
     <!-- The release build passes -p:Version=2.0.<run>; the in-app updater compares it with the latest GitHub release. -->
     <Version Condition="'$(Version)' == '' Or '$(Version)' == '1.0.0'">2.0.0</Version>
     <Company>Ibrahim Rosem — based on Adawat by Motalim</Company>
-    <Product>IBMC</Product>
+    <Product>Ibra MC</Product>
     <Copyright>Motalim · GPL v3</Copyright>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>

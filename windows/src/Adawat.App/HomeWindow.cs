@@ -10,7 +10,7 @@ using Microsoft.Win32;
 namespace Adawat.App;
 
 /// <summary>
-/// IBMC's main window, laid out like a classic converter: a toolbar on top; on one side the sections (Video, Audio, Image,
+/// Ibra MC's main window, laid out like a classic converter: a toolbar on top; on one side the sections (Video, Audio, Image,
 /// PDF and documents, Tools), one open at a time, each a grid of tiles; on the other side the list of tasks with their
 /// progress and results. A tile asks for files (or takes the files dropped on it, or the files waiting in the window) and
 /// adds a task; tools with options open their window first.
@@ -70,7 +70,7 @@ public sealed class HomeWindow : Window
 
     private HomeWindow()
     {
-        Title = "IBMC — Ibrahim Multimedia Converter";
+        Title = "Ibra MC — Ibrahim Multimedia Converter";
         // Fits small screens (1366×768 laptops, 1024×768): never bigger than the work area.
         var area = SystemParameters.WorkArea;
         Width = Math.Min(1180, area.Width - 16);
@@ -93,7 +93,7 @@ public sealed class HomeWindow : Window
         var brand = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 14, 0) };
         brand.Children.Add(new Image { Source = new System.Windows.Media.Imaging.BitmapImage(new Uri("pack://application:,,,/Assets/AppIcon-256.png")), Width = 34, Height = 34 });
         var brandText = new StackPanel { Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-        brandText.Children.Add(new TextBlock { Text = "IBMC", FontSize = 17, FontWeight = FontWeights.Bold, Foreground = Theme.Ink, FlowDirection = FlowDirection.LeftToRight });
+        brandText.Children.Add(new TextBlock { Text = "Ibra MC", FontSize = 17, FontWeight = FontWeights.Bold, Foreground = Theme.Ink, FlowDirection = FlowDirection.LeftToRight });
         brandText.Children.Add(new TextBlock { Text = "Ibrahim Multimedia Converter", FontSize = 10, Foreground = Theme.Muted, FlowDirection = FlowDirection.LeftToRight });
         brand.Children.Add(brandText);
         DockPanel.SetDock(brand, Dock.Left);
@@ -242,7 +242,7 @@ public sealed class HomeWindow : Window
         Jobs.All.CollectionChanged += OnJobsChanged;
         Jobs.QueueChanged += () => Dispatcher.BeginInvoke(Refresh);
         foreach (var job in Jobs.All) AddRow(job);
-        // Closing hides; IBMC stays next to the clock for the right-click menu.
+        // Closing hides; Ibra MC stays next to the clock for the right-click menu.
         Closing += (_, e) => { if (!_quitting) { e.Cancel = true; Hide(); } };
         Open(Math.Clamp(Settings.Current.HomeSection, 0, HomeCatalog.Sections.Count - 1));
         Refresh();

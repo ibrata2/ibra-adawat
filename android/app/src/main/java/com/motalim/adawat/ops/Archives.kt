@@ -74,7 +74,7 @@ object ArchiveOps {
         folder.deleteRecursively()
         throw AdawatException(when (problem) {
             "EMPTY" -> "The source archive is empty."
-            else -> "This archive is encrypted or uses a format IBMC cannot open."
+            else -> "This archive is encrypted or uses a format Ibra MC cannot open."
         })
     }
 

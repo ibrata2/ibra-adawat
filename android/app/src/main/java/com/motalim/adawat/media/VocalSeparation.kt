@@ -25,7 +25,7 @@ import kotlin.math.sin
 
 /**
  * Splits a song into the singer's voice and the music with MDX-Net ("UVR-MDX-NET-Voc_FT" from Ultimate Vocal Remover, MIT),
- * the same model and steps as IBMC for Windows, run on the phone with ONNX Runtime. The model predicts the voice; the music
+ * the same model and steps as Ibra MC for Windows, run on the phone with ONNX Runtime. The model predicts the voice; the music
  * is the original minus the voice. The 66 MB model downloads once into the app's own storage.
  */
 object VocalSeparation {

@@ -24,8 +24,8 @@ struct SettingsView: View {
                     .pickerStyle(.segmented)
                 }
                 Section(L.t("Results", "النتائج")) {
-                    Text(L.t("Results are saved in Files › On My iPhone › IBMC, and you can share them or save them to Photos from each task.",
-                             "النتائج تنحفظ بتطبيق الملفات ← على الآيفون ← IBMC، وتگدر تشاركها أو تحفظها بالصور من كل مهمة."))
+                    Text(L.t("Results are saved in Files › On My iPhone › Ibra MC, and you can share them or save them to Photos from each task.",
+                             "النتائج تنحفظ بتطبيق الملفات ← على الآيفون ← Ibra MC، وتگدر تشاركها أو تحفظها بالصور من كل مهمة."))
                         .font(.footnote).foregroundStyle(.secondary)
                 }
                 Section(L.t("About", "حول")) {
@@ -33,7 +33,7 @@ struct SettingsView: View {
                         HStack {
                             Image("Logo").resizable().frame(width: 44, height: 44)
                             VStack(alignment: .leading) {
-                                Text("IBMC — Ibrahim Multimedia Converter").font(.subheadline.bold())
+                                Text("Ibra MC — Ibrahim Multimedia Converter").font(.subheadline.bold())
                                 Text(L.t("Version", "النسخة") + " " + (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")).font(.caption).foregroundStyle(.secondary)
                             }
                         }

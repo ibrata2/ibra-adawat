@@ -92,9 +92,9 @@ private fun Home(onFiles: (List<Uri>) -> Unit, onLanguage: (String) -> Unit) {
             Modifier.fillMaxSize().systemBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("IBMC", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onBackground)
+            Text("Ibra MC", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onBackground)
             Spacer(Modifier.height(6.dp))
-            Text(L10n.t("Share any file to IBMC"), style = MaterialTheme.typography.bodyLarge, color = Look.Muted)
+            Text(L10n.t("Share any file to Ibra MC"), style = MaterialTheme.typography.bodyLarge, color = Look.Muted)
             Spacer(Modifier.height(18.dp))
             Wheel(sample, L10n.upper(L10n.t("Convert")), size = 260.dp, enabled = false, initiallyHovered = 1)
             Spacer(Modifier.height(20.dp))
@@ -102,9 +102,9 @@ private fun Home(onFiles: (List<Uri>) -> Unit, onLanguage: (String) -> Unit) {
                 Text(L10n.t("Choose Files"), fontSize = 16.sp)
             }
             Spacer(Modifier.height(24.dp))
-            Step(1, "Share any file to IBMC", "In any app, tap Share and choose IBMC. Or open a file with IBMC.")
+            Step(1, "Share any file to Ibra MC", "In any app, tap Share and choose IBMC. Or open a file with IBMC.")
             Step(2, "Pick Convert, Tools or Actions", "Tap the label in the middle, or the tabs under the wheel.")
-            Step(3, "Tap a petal, or slide your finger to it and let go", "Results are saved in an IBMC folder in Pictures, Movies, Music or Download.")
+            Step(3, "Tap a petal, or slide your finger to it and let go", "Results are saved in an Ibra MC folder in Pictures, Movies, Music or Download.")
             Spacer(Modifier.height(12.dp))
             Text(L10n.t("Everything happens on this phone. No file leaves it unless you share it."),
                  style = MaterialTheme.typography.bodySmall, color = Look.Muted)
@@ -154,7 +154,7 @@ private fun LanguagePicker(onLanguage: (String) -> Unit) {
 
 
 
-/** حول: who made IBMC and where to follow. */
+/** حول: who made Ibra MC and where to follow. */
 @Composable
 private fun About() {
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -165,7 +165,7 @@ private fun About() {
     ) {
         Text(if (L10n.isArabic) "حول" else "About", style = MaterialTheme.typography.titleSmall, color = Look.Accent, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(6.dp))
-        Text("IBMC — Ibrahim Multimedia Converter", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onBackground)
+        Text("Ibra MC — Ibrahim Multimedia Converter", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onBackground)
         Text("برمجة وتطوير ابراهيم الخزرجي", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
         Spacer(Modifier.height(10.dp))
         Text(if (L10n.isArabic) "تطبيقاتي · ibraprogram.netlify.app" else "My apps · ibraprogram.netlify.app", color = Color.White,
